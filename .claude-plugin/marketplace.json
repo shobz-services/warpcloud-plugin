@@ -1,0 +1,14 @@
+{
+  "name": "warpcloud",
+  "description": "Warpcloud: launch apps with their own database, and share files as live links, from any chat.",
+  "owner": {
+    "name": "Warpcloud"
+  },
+  "plugins": [
+    {
+      "name": "warpcloud",
+      "source": "./plugin",
+      "description": "Launch apps with their own database, and forms, and share files, pages and folders as live links, from any chat."
+    }
+  ]
+}

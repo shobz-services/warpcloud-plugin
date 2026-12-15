@@ -1,0 +1,40 @@
+# Next.js, Vite and packages
+
+Send the project's **source** with its `package.json` (and its lockfile, if there is one): it's
+built on Warpcloud's side, then goes live. Never build it yourself first, and never send
+`node_modules`, `.next`, `dist` or `.env` files. `deploy` answers at once ("Building…"); the
+build takes a minute or two, and the version before it stays live meanwhile. Call `logs` with the
+app to follow it: it shows the build's last lines while it runs, and why it failed if it did.
+
+- **Next.js** (a `next` dependency): App Router with server components, server actions, route
+  handlers (`app/api/…/route.ts`) and `middleware.ts`; or the Pages Router
+  (`getServerSideProps`, `pages/api`). Every page renders on each request. Reach the app's
+  database, files and settings with:
+
+  ```ts
+  // app/notes/page.tsx
+  import { env } from "@app/env";   // added at build time: no package to install
+  export const dynamic = "force-dynamic";   // pages that read data
+
+  export default async function Notes() {
+    const { results } = await env.DB.prepare("SELECT id, text FROM notes ORDER BY id").all();
+    return <ul>{results.map((n) => <li key={n.id}>{n.text}</li>)}</ul>;
+  }
+  ```
+
+  Settings and secrets are also in `process.env`. Images are served as they are (`next/image`
+  doesn't resize them), and `revalidate` timers don't cache: pages are always fresh.
+- **Vite, Astro, or any `build` script**: it runs, and its output folder (`dist`, `build` or
+  `out`) is served. A single-page app's routes show `index.html`. Server code goes beside it as
+  `api/*.ts` or `server.ts`.
+- **TypeScript and npm packages in server code** (`server.ts`, `api/*.ts`, with a
+  `package.json` listing the packages): bundled into the app. `env` is the handler's argument;
+  `import { env } from "@app/env"` works too.
+- Packages must be plain JavaScript or WebAssembly: ones with native binaries don't run (use
+  `bcryptjs`, not `bcrypt`; resize images in the browser, not with `sharp`).
+- A server that calls `listen()` (Express, Fastify, Koa) doesn't run as it is: move its routes
+  into `api/` files, or into one `server.ts` fetch handler (Hono is a close fit).
+- Database libraries that need a connection string (Prisma, pg Pool, Sequelize, TypeORM,
+  better-sqlite3) don't work: use `env.DB`, or Drizzle through it (see `references/app-database.md`).
+- A build that fails keeps the version before it live. Read the problem in `logs`, fix the
+  source, deploy again. Free plans get 20 builds a day.

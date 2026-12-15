@@ -1,0 +1,116 @@
+# Build an app with Warpcloud
+
+An app is a folder of files with code behind it. You write the files, call `deploy`, and it's
+live at its own address (`bookings-maya.<links>`) with its own database, Storage, sign-in,
+settings, secrets, schedules and logs. Deploy again to ship a new version at the same address;
+the data stays.
+
+For a form or survey (sign-ups, RSVPs, feedback, polls) use `references/make-form.md`: no code. For a
+project that already runs on this computer, read `references/local-to-live.md` first.
+
+## 1. Agree the plan (before the first deploy)
+
+A new app gets one short plan with your defaults filled in. Ask once, then build without more
+questions. Skip it for changes to an app that already exists.
+
+> Here's the plan. OK?
+> - **What it does:** clients pick a slot; you see the list and get an email for each booking
+> - **Address:** bookings-maya.warpcloud.link (from the name "bookings")
+> - **Project:** Home *(or one of theirs, if it belongs there)*
+> - **Database:** SQLite: right for a bookings list. Say "Postgres" for Serverless Postgres; this can't change later
+> - **Who can open it:** anyone with the link; only you see the bookings list (you sign in)
+> - **It needs from you:** your Stripe secret key (I'll keep it sealed)
+> - **Runs on its own:** a reminder email every weekday at 9:00 your time
+
+Fill every line from what they said; leave out lines that don't apply. Decisions only the person
+can make (Postgres or not when it's unclear, public, sign-in for people's data, secrets) are
+always in it. Call `account` first if you haven't: it has their projects and plan (clean app
+names like `bookings.<links>` are paid; Free gets `bookings-<handle>.<links>`).
+
+Before you show the plan, call `deploy` with `check: true` and the plan's `name`, `address`,
+`project`, `database`, `for` and `schedules` (no files needed). It makes nothing and answers with
+the real address (and whether it's free), the project, the database and region, and room on the
+plan. Put its address in the plan; if it lists problems (address taken, a schedule too frequent
+for the plan, the live-link limit), solve them in the plan before you deploy.
+
+## 2. Write it
+
+```
+index.html            served as it is (so are styles.css, app.js, images…)
+api/bookings.js       runs on /api/bookings: export GET, POST, PUT, PATCH, DELETE
+api/bookings/[id].js  runs on /api/bookings/:id (params.id)
+api/_db.js            a helper (files starting with _ are never routes)
+warp.json             optional: { "name", "spa", "codeFirst", "env": [...], "schedules": [...], "database" }
+```
+
+```js
+// api/bookings.js
+export async function GET(request, { env }) {
+  const { results } = await env.DB.prepare("SELECT id, name, day FROM bookings ORDER BY day").all();
+  return { bookings: results };                       // any value is sent as JSON
+}
+export async function POST(request, { env }) {
+  const { name, day } = await request.json();
+  if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(day ?? "")) return Response.json({ error: "name and day are required" }, { status: 400 });
+  const r = await env.DB.prepare("INSERT INTO bookings (name, day) VALUES (?, ?)").bind(name, day).run();
+  return Response.json({ id: r.meta.last_row_id }, { status: 201 });
+}
+```
+
+- What the code gets (`env.DB`, `env.STORAGE`, `env.AUTH`, settings, `server.js`, outgoing
+  requests): read `references/app-runtime.md`.
+- Accounts or private data: `references/app-sign-in.md`.
+- Uploads and files: `references/app-storage.md`.
+- "Every morning", webhooks: `references/app-schedules.md`.
+- Next.js, Vite, TypeScript, npm packages: `references/app-frameworks.md`.
+- Tables, SQL, which database: `references/app-database.md`.
+
+Rules that always apply: a clean, mobile-first, light page (see `references/page-ready.md`); validate every
+input on the server; bind SQL values with `?`; check the signed-in user on the server in every
+route that touches their data; secrets in `secrets`, never in files.
+
+## 3. Deploy
+
+- Small apps (and a framework project's source): `deploy` with `files` and each file's `content`.
+- Many or big files (images, fonts): `upload` first, run its command, then `deploy` with `batch`.
+- New app: pass `name`, `project`, `database` and `for` exactly as agreed in the plan, plus `env`
+  (plain settings) and `secrets`. Existing app: pass `app` and the **whole** new set of files.
+
+## 4. Check it works (done means live)
+
+1. If `deploy` says it's building, call `logs` with the app until the build is done (a minute
+   or two). A failed build keeps the version before it live; fix it and deploy again.
+2. Open the URL and call the API once (a POST with test data, then delete the test row with
+   `sql`). Use `curl` or your web fetch tool. If your sandbox can't reach the address, say so and
+   ask the person to open it, then read `logs`.
+3. "The code didn't start" or a failing call: read `logs` (`problems: true`), fix, deploy again.
+4. Schedules: `run_schedule` now, then `logs`. Don't wait for the clock.
+
+Never say it works because it ran locally, and never hand over a localhost address.
+
+## 5. Hand over
+
+The URL, one line on what it does, then the Settings lines from the reply (project, database,
+who can open, sign-in, settings and secret names, schedules, Storage) and where to change them.
+The person sees the app in their Warpcloud too: runs, errors, tables, versions, schedules, files.
+
+## Changing an app later
+
+- **Files you don't have in this chat** (another chat, or a copy of a template): `app_files`
+  first, run its command (or `inline: true`), edit, then `deploy` with `app`. Never rewrite an
+  app from memory: you'd lose what's there.
+- Settings or secrets only: `deploy` with `app` and `env` / `secrets` (null removes one).
+- Data: `sql` (see `references/app-database.md`). Ask before deleting or changing data in bulk.
+- Broken: `logs` with `problems: true`. A bad deploy: `update_app` with `pinned_version` set to
+  the last good version puts it back at once; `pinned_version: null` after the fix.
+- Offline and back: `update_app` with `offline: true` / `false` (data and files stay).
+- New address, name, project, who can open it, who may sign in: `update_app` (old addresses
+  keep forwarding). Ask before `public`.
+- Templates (Copy to my cloud), using or making one: `references/app-templates.md`.
+
+## Not yet
+
+Say so plainly if asked: an app's database can't switch between SQLite and Serverless Postgres in
+place; neither database takes outside connections (no connection string: use `sql` or an API
+route); sign-in is Google or an email code only; no preview address before a version goes live
+(deploy a second app named `<name>-test` to try something risky).

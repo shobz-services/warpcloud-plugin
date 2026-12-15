@@ -1,0 +1,99 @@
+# Share with Warpcloud
+
+Warpcloud turns anything you make into a link that opens anywhere: a file, a web page or a
+folder. Pick the type, title and settings yourself, share, then give the link and its settings.
+
+## When to offer
+
+- The person asks: "share this", "send it to Priya", "post it", "save this for me", "link?".
+- You just made something worth handing over (a page, report, deck, PDF, dataset). Offer once:
+  "Want a link for this?" Never nag, and never share without a yes unless they asked.
+
+## Before you share: two quick choices
+
+- **Where it goes.** Links go to the person's home unless you pass `project`. Pick the project
+  from what they said ("send this to Acme" → Acme). If they have projects and it isn't clear,
+  ask once, listing them plus "Home". Keep the answer for the rest of the chat. Making a project,
+  addresses and own domains: see `references/projects-and-domains.md`.
+- **Who it's for.** Map what they said to `for`:
+
+| They said | `for` | Result |
+| --- | --- | --- |
+| "save this", "for me", "keep this" | `me` | Only they can open it. Doesn't count toward their link limit. |
+| "send to Priya", "share with someone" | `person` | Anyone with the link; the URL ends in a random code. Emails them on first open. |
+| "send to my client", "deliver to Acme" | `client` | Anyone with the link, with comments, Approve and an email on every open. See `references/client-delivery.md`. |
+| "share with the team" | `team` | Anyone with the link; a daily digest email. |
+| "post it", "make it public", "publish" | `public` | Clean URL that can show up on Google. **Ask first.** |
+
+If unsure, use `person`. Passwords, named people, view limits and expiry: see `references/access.md`.
+Suggest one of them (once) when the file holds client names, prices, contracts or personal data.
+
+## How to share
+
+1. **Text, HTML or Markdown you have in the chat:** `share` with `content` and a `filename`
+   (`report.md`, `index.html`). HTML becomes a web page (check it with `references/page-ready.md` first); everything
+   else is a file that opens in a viewer made for it (Markdown, JSON, CSV, PDF, images, video,
+   audio, code, Word, PowerPoint, Excel); agents and `?raw` get the file itself.
+2. **Files on disk (PDFs, images, video, decks, zips, a built website):**
+   - Get each file's sha256 and size in one go: `scripts/hash-files.sh site` prints the exact
+     `files` list (skips .git, node_modules and .env). Without it:
+     `find site -type f -exec sh -c 'printf "%s %s %s\n" "$(shasum -a 256 "$1" | cut -c1-64)" "$(wc -c < "$1")" "$1"' _ {} \;`
+   - `upload` with `files: [{path, size, sha256}]`. Files already stored are skipped.
+   - It answers with **one command**. Run it once, from the folder the paths are relative to. It
+     prints `Now share with batch: bat_…`. If it stops partway, run it again.
+   - `share` with `batch: "bat_…"`. Don't list the files again.
+   - **If the command can't connect** (your sandbox blocks the upload host): send text files
+     inline with `share` `files: [{path, content}]` (up to 10 MB a call; small binaries as base64
+     with `encoding: "base64"`). For anything bigger, tell the person once: allow the upload host
+     the tool named in their AI app's network settings, or drop the files in the web app.
+3. **A whole folder or a built website:** upload every file keeping the folder paths, then `share`
+   once with the batch. With an `index.html` at the top it becomes a web page (`spa: true` for
+   single-page apps); otherwise a folder people browse and download, with its `README.md` as the
+   cover. Something that needs a server or a database is an app: see `references/build-app.md`.
+4. A short human `title`. `slug` only if the person wants particular words in the URL.
+
+## Videos
+
+A shared video plays in Warpcloud's player with Auto, 720p and 360p, and the original as the
+download. With `ffmpeg` and `node` in your sandbox, run the encoder `upload` gives you
+(`node encode-video.mjs launch.mp4`) before sharing, upload its `launch-streams/` files in the same
+`upload`, and pass them as `streams`. Otherwise share it as it is: streams are made within a few
+minutes, and it plays as uploaded until then. Never block a share on this.
+
+## After sharing
+
+Reply with the link, then the Settings lines the tool returned (project, who can open it,
+protection, comments, approvals, the person's emails) and how to change them. For example:
+"Here's the link: https://maya.warpcloud.link/q3-report-7hx2mp. Anyone with the link can open it;
+you'll get an email the first time it's opened. Want a password on it?" If they're sending it to
+someone, offer a two-sentence message to go with it, in their voice.
+
+## Changing a link (never share twice)
+
+Fixes and new versions go to the same link: `update` with the link and the new `content`, `files`
+or `batch`. The URL stays; everyone who has it sees the new version.
+
+- Settings without new content: `title`, `for`, `expires_at`, `password`, `viewers`,
+  `max_opens`, `downloads`, `display` (`raw` opens the file itself, for embeds), `show_versions`,
+  `comments`, `approvals`, `alerts` (null removes a setting where it can be removed).
+- "Go back to the old one": `pinned_version: 2`. "Save it but don't show them yet": new content
+  plus `pinned_version` set to the version they see now. `pinned_version: null` shows the latest.
+- Updates are quiet. Only when the person asks to let people know, pass `notify: true` and a short
+  `message` in their voice.
+- `unshare` takes a link offline (frees a live-link slot). Ask first. `update` with
+  `restore: true` brings it back at the same URL.
+- Feedback, comments and approvals: see `references/client-delivery.md`.
+
+## Reading links back
+
+`read` brings a link's content back into the chat ("update the proposal at …"). `list` finds the
+person's links (`status: "archived"` shows what was unshared). Someone else's protected link: ask
+the person for the password, then pass it to `read`.
+
+## Safety
+
+- Never put secrets (API keys, passwords, tokens, private keys) in anything you share.
+- Never share personal data about other people publicly. Ask first if a file contains it.
+- Ask before `for: "public"`, and before anything goes on Google.
+
+Errors say what happened and what to do next; relay them in plain words (see `references/troubleshoot.md`).

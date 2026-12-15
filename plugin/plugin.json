@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "warpcloud",
+  "version": "0.4.0",
+  "description": "A personal cloud for you and your AI. Launch apps with their own address, database, Storage, sign-in and schedules, or forms with no code; share files, pages and folders as live links. From any chat.",
+  "author": {
+    "name": "Warpcloud",
+    "email": "support@warpcloud.co",
+    "url": "https://warpcloud.co"
+  },
+  "homepage": "https://warpcloud.co",
+  "license": "MIT",
+  "keywords": [
+    "apps",
+    "deploy",
+    "database",
+    "hosting",
+    "forms",
+    "share",
+    "links",
+    "files"
+  ]
+}

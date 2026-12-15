@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "warpcloud": {
+      "type": "http",
+      "url": "https://mcp.warpcloud.co/mcp"
+    }
+  }
+}
