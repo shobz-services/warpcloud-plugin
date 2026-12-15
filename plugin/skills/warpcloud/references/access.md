@@ -9,6 +9,7 @@ person said, show it after every change, and ask before the risky ones.
 | --- | --- | --- | --- |
 | Only the person | `for: "me"` | `for: "me"` (front page) | `for: "me"` (they sign in on its address) |
 | Anyone with the link | `for: "person"`, `client` or `team` | `for: "client"` | the default |
+| Same as its project | leave `for` out on `share`; `follow_project: true` on `update` | | |
 | Named people ("only Ana and Ben", "only @acme.com") | `viewers: [...]` (paid) | `viewers: [...]` (paid) | `update_app` `sign_in: [...]`, with sign-in in the code |
 | A password | `password` | `password` | (use sign-in instead) |
 | A few opens ("one look only") | `max_opens` | | |
@@ -17,6 +18,9 @@ person said, show it after every change, and ask before the risky ones.
 | Offline for now | `unshare` (ask first); `update` `restore: true` brings it back | | `update_app` `offline: true` / `false` |
 
 `null` removes a password, viewers, a view limit or an expiry.
+
+A project's settings cover its front page and every link that follows it (one live link for all
+of them). A link given other access with `for` keeps it whatever the project does.
 
 ## When to suggest protection
 

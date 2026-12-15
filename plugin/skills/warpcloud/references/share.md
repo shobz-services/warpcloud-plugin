@@ -25,7 +25,11 @@ folder. Pick the type, title and settings yourself, share, then give the link an
 | "share with the team" | `team` | Anyone with the link; a daily digest email. |
 | "post it", "make it public", "publish" | `public` | Clean URL that can show up on Google. **Ask first.** |
 
-If unsure, use `person`. Passwords, named people, view limits and expiry: see `references/access.md`.
+If unsure, use `person`. **Into a project others can open, leave `for` out**: the link follows
+the project's access and is part of its one live link. A project only for the person keeps what
+goes in it private too: to send one thing from it, pass `for` (a link of its own), or offer to share
+the whole project (see `references/projects-and-domains.md`). Passwords, named people, view limits and expiry:
+see `references/access.md`.
 Suggest one of them (once) when the file holds client names, prices, contracts or personal data.
 
 ## How to share
