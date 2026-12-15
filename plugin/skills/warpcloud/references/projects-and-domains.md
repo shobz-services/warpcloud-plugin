@@ -16,6 +16,23 @@ when no project is given.
 
 Apps and forms take `project` too; an app keeps its own address wherever it's listed.
 
+## Share a project, or one file (like a shared folder)
+
+Links in a project follow its access, the way files in a shared Drive folder do.
+
+- **Share the project** ("make the Acme project public", "let the client see everything"):
+  `update_project` with `for` (and `password` or `viewers` if asked). Every link that follows
+  it opens for the same people. The project counts as **one** live link, however many it holds.
+  Never `update` its links one by one for this.
+- **Share into it:** `share` with `project` and **no `for`**: the link follows the project
+  (private while the project is only for the person).
+- **Share one file on its own** ("just send Ana the contract", a private draft in a public
+  project): pass `for` to that link. Access other than the project's is the link's own and, when
+  others can open it, a live link of its own.
+- **Put it back** ("same as the project again"): `update` with `follow_project: true`.
+  `follow_project: false` keeps a link's own access even when it matches the project's.
+- Home is not shared as a whole: each of its links has its own access.
+
 ## Make one (agree its address first)
 
 Offer a project when they name a client or recurring work that has none, or on the second thing
@@ -26,13 +43,13 @@ for the same client.
 2. Ask in one line: "I'll put Acme at maya.warpcloud.link/acme/. OK, or another name?" Offer
    their own subdomain (`acme.<links>`) only on a paid plan.
 3. Create it with what they confirmed: `path`, or `subdomain` for their own subdomain. Add
-   `for: "client"` when the client should see a front page listing everything shared with them;
-   otherwise the front page stays private (each link still works for whoever has it).
+   `for: "client"` when the client should see everything shared into it (front page and links);
+   otherwise it stays private until they share it, and single links can still be sent on their own.
 4. Reply with the address and its Settings lines (front page for whom, protection).
 
 ## Change one
 
-`update_project`: `name`, `description`, `for` (who sees the front page; ask before `public`),
+`update_project`: `name`, `description`, `for` (who can open it and its links; ask before `public`),
 `password` or `viewers` for the whole project (see `references/access.md`), a new `path`, or `subdomain`
 (paid; `null` moves it back to a path). Old addresses keep forwarding, so links already sent keep
 working: say so when you move one.
