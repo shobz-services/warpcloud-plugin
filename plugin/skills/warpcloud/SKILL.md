@@ -66,7 +66,7 @@ The person must never be surprised by where something went or how it was set up.
 | A new app, form or project | Show one short **plan** with your defaults filled in and wait for "OK" (formats in build-app, make-form, projects-and-domains). One message, not a quiz. Get its real address first with `check: true` on `deploy`, `form` or `create_project`: it makes nothing. |
 | A quick share ("share this", "send to Priya") | No question. Pick the project from what they said. |
 | Which project | Only Home exists: use Home and say so. They have others and didn't name one: ask once, listing them plus Home. Keep the answer for the rest of the chat. |
-| Which database | Always in an app's plan, with your pick and a one-line reason; it can't change after the first deploy (app-database). |
+| Database | Always "its own" in an app's plan, with its tables. WarpCloud picks the kind from the code and upgrades it when the code needs it; never name the kind (app-database). |
 | Who can open it | Default: anyone with the link. Ask before **public** (it can show up on Google); suggest protection when it holds personal or client data (access). |
 | Secrets (API keys, tokens) | Ask the person for each one. Never invent one, never put one in a file. |
 | Always ask first | Making anything public; deleting or overwriting data, files or links; removing people; emailing people (`notify`, `review`); a paid feature they haven't used. |

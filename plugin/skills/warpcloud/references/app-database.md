@@ -5,25 +5,39 @@ tool. To the person it's always just **the database**: never tell them which kin
 ask them to choose, and don't put the kind in plans, replies or Settings lines. (If they ask
 directly, answer plainly, but don't bring it up.)
 
-Under the hood there are two kinds, and **you** pick one, once, before the first deploy: an
-app's database can't switch kind later.
+Under the hood there are two kinds, SQLite and Postgres, and **WarpCloud picks** from the code
+you deploy: Postgres when it speaks Postgres (a Postgres ORM dialect or client, or Postgres-only
+SQL like `jsonb`, `::` casts, `serial`, `ILIKE`, full-text search), SQLite otherwise. You just
+write the SQL the app needs.
 
-## Pick: SQLite or Postgres (your call, silently)
+## Which SQL to write
 
-| | SQLite (default) | Postgres |
+| | SQLite (most apps) | Postgres |
 | --- | --- | --- |
-| Good for | most apps: bookings, lists, forms, dashboards, members' data, small APIs | apps that need Postgres itself |
-| Pick it when | nothing below applies | the person brings a Postgres schema, queries or ORM setup; it leans on `jsonb` queries, arrays, full-text search (`tsvector`), `uuid`s, window functions over big tables; many people write at the same moment all day |
+| Good for | bookings, lists, forms, dashboards, members' data, small APIs | `jsonb` queries, arrays, full-text search (`tsvector`), `uuid`s, window functions over big tables, many people writing at the same moment all day, or the person brings a Postgres schema |
 | Ready | the moment the app deploys | the moment the app deploys; sleeps after 5 idle minutes and wakes on the next query (about half a second) |
 | Size | 500 MB Free, 10 GB paid | same; Free also has 100 hours awake a month |
-| Where | with the app | the region nearest the person, or `region` (`us-east`, `us-west`, `eu-central`, `eu-west`, `asia`, `oceania`, `south-america`) when their users are elsewhere |
+| Where | with the app | the region nearest the person, or `region` (`us-east`, `us-west`, `eu-central`, `eu-west`, `asia`, `oceania`, `south-america`) |
+
+Start in SQLite unless the app clearly needs Postgres. `database: "postgres"` / `"sqlite"` on
+`deploy` (or in warp.json) only overrides the pick. The deploy and `sql` answers say which SQL to
+write from then on ("for you: Postgres SQL").
+
+## Growing into Postgres
+
+An app that started on SQLite moves on its own when it needs to: write the new version's queries
+and schema for Postgres and deploy it. That deploy copies every table and row into Postgres
+(the app takes no changes for those seconds), checks the counts, and the new version goes live on
+it. Views, triggers, CHECK rules and expression defaults don't come along: the deploy names
+them, make them again with `sql` in Postgres SQL. A move only goes one way (never back to
+SQLite), and a failed move changes nothing. To the person it's "the database was upgraded".
+
+Signs it's time: a `sql` answer says the app's database reads SQLite SQL while you wrote
+Postgres; the person needs search, JSON queries or heavy writes; the database nears its size.
 
 In the app's plan the line is only:
 
 > **Database:** its own, with a `bookings` table
-
-Pass Postgres as `database: "postgres"` (and `region`) on the first `deploy`, or `"database"` in
-warp.json; leave it out for SQLite. The deploy and `sql` answers tell you which SQL to write.
 
 ## Tables
 
@@ -96,5 +110,4 @@ const db = drizzle(async (sql, params, method) => {
 
 ## Not yet
 
-Moving an app between SQLite and Postgres in place: make a new app with the other one and copy
-the rows with `sql`. Outside tools can't connect to either database.
+Moving back from Postgres to SQLite. Outside tools can't connect to either database.
