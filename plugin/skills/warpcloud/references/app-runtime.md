@@ -52,9 +52,10 @@ email service's API (or its port 587 or 465).
 
 ```json
 { "name": "Bookings", "spa": true, "codeFirst": false, "env": ["STRIPE_KEY", "NOTIFY_EMAIL"],
-  "schedules": [{ "cron": "0 7 * * *" }], "database": "sqlite" }
+  "schedules": [{ "cron": "0 7 * * *" }] }
 ```
 
 `spa` serves `index.html` for unknown paths (single-page apps with their own router). `env`
 lists the settings and secrets the app needs: `deploy` says which ones aren't set yet.
-`database` is `"sqlite"` (the default) or `"postgres"`, read on the first deploy only.
+`database` (`"sqlite"` or `"postgres"`) overrides the kind picked from the code; `"postgres"` on a SQLite
+app moves its data with that version (`references/app-database.md`).
