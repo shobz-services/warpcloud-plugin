@@ -17,13 +17,13 @@ questions. Skip it for changes to an app that already exists.
 > - **What it does:** clients pick a slot; you see the list and get an email for each booking
 > - **Address:** bookings-maya.warpcloud.link (from the name "bookings")
 > - **Project:** Home *(or one of theirs, if it belongs there)*
-> - **Database:** SQLite: right for a bookings list. Say "Postgres" for Serverless Postgres; this can't change later
+> - **Database:** its own, with a `bookings` table
 > - **Who can open it:** anyone with the link; only you see the bookings list (you sign in)
 > - **It needs from you:** your Stripe secret key (I'll keep it sealed)
 > - **Runs on its own:** a reminder email every weekday at 9:00 your time
 
 Fill every line from what they said; leave out lines that don't apply. Decisions only the person
-can make (Postgres or not when it's unclear, public, sign-in for people's data, secrets) are
+can make (public, sign-in for people's data, secrets) are
 always in it. Call `account` first if you haven't: it has their projects and plan (clean app
 names like `bookings.<links>` are paid; Free gets `bookings-<handle>.<links>`).
 
@@ -110,7 +110,6 @@ The person sees the app in their WarpCloud too: runs, errors, tables, versions, 
 
 ## Not yet
 
-Say so plainly if asked: an app's database can't switch between SQLite and Serverless Postgres in
-place; neither database takes outside connections (no connection string: use `sql` or an API
+Say so plainly if asked: an app's database takes no outside connections (no connection string: use `sql` or an API
 route); sign-in is Google or an email code only; no preview address before a version goes live
 (deploy a second app named `<name>-test` to try something risky).

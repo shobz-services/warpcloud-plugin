@@ -1,7 +1,7 @@
 # WarpCloud plugin
 
 WarpCloud is a personal cloud for you and your AI. **Launch** apps with their own address,
-database (SQLite or Serverless Postgres), Storage, sign-in and schedules, and forms with no code.
+its own database, Storage, sign-in and schedules, and forms with no code.
 **Share** files, web pages and folders as live links with passwords, named viewers, comments,
 approvals and stats. All from the chat.
 

@@ -2,7 +2,7 @@
 
 A form is an app with no code: you write its questions, call `form`, and it's live at its own
 address (`rsvp-maya.<links>`). WarpCloud draws the page (phones, keyboards and screen readers
-included), checks every answer, keeps each response as a row of the form's own SQLite, and emails
+included), checks every answer, keeps each response as a row of the form's own database, and emails
 the person when responses come in. You never write HTML, code or a table for it.
 
 Use `deploy` (`references/build-app.md`) instead only when the person needs what a form can't do:

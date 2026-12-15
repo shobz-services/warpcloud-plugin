@@ -21,7 +21,7 @@
 
 ## `env`
 
-- `env.DB`: the app's own database (SQLite, or Serverless Postgres; see `references/app-database.md`).
+- `env.DB`: the app's own database (SQLite, or Postgres; see `references/app-database.md`; to the person it's just "the database").
   - `env.DB.prepare(sql).bind(a, b).all()` → `{ results: [rows as objects], meta }`
   - `.first()` → the first row or `null`; `.first("count")` → one column's value
   - `.run()` → `{ meta: { changes, last_row_id } }` for INSERT, UPDATE, DELETE

@@ -10,7 +10,7 @@ metadata:
 
 WarpCloud is the person's own cloud, run from this chat:
 
-- **Launch:** apps with their own address, database (SQLite or Serverless Postgres), Storage,
+- **Launch:** apps with their own address, database, Storage,
   sign-in, schedules and webhooks; forms and surveys with no code; Copy to my cloud templates.
 - **Share:** any file, web page or folder as a live link, with versions, passwords, named
   viewers, comments, approvals and who-opened-it.
@@ -78,7 +78,7 @@ returned, in plain words, and how to change them:
 
 > Live at https://bookings-maya.warpcloud.link
 > - Project: Home
-> - Database: SQLite (tables: bookings)
+> - Database: its own (tables: bookings)
 > - Who can open: anyone with the link; sign-in for its users: anyone with an email
 > - Settings: CURRENCY; secrets: STRIPE_KEY (sealed)
 > - Schedules: weekdays 9:00 New York
@@ -125,5 +125,5 @@ Offer one suggestion when it fits; never nag, never act on it without a yes.
 Links only the person can open ("for me") don't count toward the link limit. `account` has the
 current numbers; trust it over this table.
 
-Never name the companies behind WarpCloud's hosting or databases: say "SQLite", "Serverless
-Postgres" and "Storage".
+Never name the companies behind WarpCloud's hosting or databases, and never tell the person which
+kind of database an app has (SQLite or Postgres): it's just "the database". Say "Storage" for files.
