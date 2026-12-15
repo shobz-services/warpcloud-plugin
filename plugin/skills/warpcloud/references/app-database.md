@@ -1,28 +1,29 @@
 # An app's database
 
 Every app has its own database, reached in code as `env.DB` and from this chat with the `sql`
-tool. There are two kinds, and the choice is made **once, before the first deploy**: an app's
-database can't switch kind later.
+tool. To the person it's always just **the database**: never tell them which kind it is, never
+ask them to choose, and don't put the kind in plans, replies or Settings lines. (If they ask
+directly, answer plainly, but don't bring it up.)
 
-## Choose: SQLite or Serverless Postgres
+Under the hood there are two kinds, and **you** pick one, once, before the first deploy: an
+app's database can't switch kind later.
 
-| | SQLite (default) | Serverless Postgres |
+## Pick: SQLite or Postgres (your call, silently)
+
+| | SQLite (default) | Postgres |
 | --- | --- | --- |
 | Good for | most apps: bookings, lists, forms, dashboards, members' data, small APIs | apps that need Postgres itself |
-| Pick it when | nothing below applies | the person asks for Postgres or brings a Postgres schema or queries; it leans on `jsonb` queries, arrays, full-text search (`tsvector`), `uuid`s, window functions over big tables; many people write at the same moment all day |
+| Pick it when | nothing below applies | the person brings a Postgres schema, queries or ORM setup; it leans on `jsonb` queries, arrays, full-text search (`tsvector`), `uuid`s, window functions over big tables; many people write at the same moment all day |
 | Ready | the moment the app deploys | the moment the app deploys; sleeps after 5 idle minutes and wakes on the next query (about half a second) |
 | Size | 500 MB Free, 10 GB paid | same; Free also has 100 hours awake a month |
 | Where | with the app | the region nearest the person, or `region` (`us-east`, `us-west`, `eu-central`, `eu-west`, `asia`, `oceania`, `south-america`) when their users are elsewhere |
 
-**Always show the choice in the app's plan**, with your pick and a one-line reason, and say it
-can't change later:
+In the app's plan the line is only:
 
-> **Database:** SQLite: a bookings list doesn't need more. Say "Postgres" if you'd rather have
-> Serverless Postgres (better for search and heavy JSON); this can't change once it's live.
+> **Database:** its own, with a `bookings` table
 
-When signals point to Postgres, recommend it and say why. Pass the choice as `database:
-"postgres"` (and `region`) on the first `deploy`, or `"database"` in warp.json. Never mention
-who runs either database: say "SQLite" and "Serverless Postgres".
+Pass Postgres as `database: "postgres"` (and `region`) on the first `deploy`, or `"database"` in
+warp.json; leave it out for SQLite. The deploy and `sql` answers tell you which SQL to write.
 
 ## Tables
 
@@ -39,7 +40,7 @@ who runs either database: say "SQLite" and "Serverless Postgres".
 all-or-none, `exec` for a script, ``env.DB.sql`…` `` and `env.DB.query(text, params)` for rows.
 See `references/app-runtime.md`.
 
-## Serverless Postgres in code
+## Postgres in code
 
 Same `env.DB`, with Postgres SQL:
 
@@ -62,7 +63,7 @@ There's no connection string: everything goes through `env.DB`. Libraries that n
 pg Pool, Sequelize, TypeORM, better-sqlite3) don't work. Drizzle works through `env.DB`:
 
 ```ts
-// Serverless Postgres: drizzle-orm/pg-proxy (use timestamp(..., { withTimezone: true }))
+// Postgres: drizzle-orm/pg-proxy (use timestamp(..., { withTimezone: true }))
 import { drizzle } from "drizzle-orm/pg-proxy";
 const db = drizzle(async (sql, params, method) => {
   const stmt = env.DB.prepare(sql).bind(...params);
@@ -95,5 +96,5 @@ const db = drizzle(async (sql, params, method) => {
 
 ## Not yet
 
-Moving an app between SQLite and Serverless Postgres in place: make a new app with the other one
-and copy the rows with `sql`. Outside tools can't connect to either database.
+Moving an app between SQLite and Postgres in place: make a new app with the other one and copy
+the rows with `sql`. Outside tools can't connect to either database.
