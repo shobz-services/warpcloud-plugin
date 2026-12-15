@@ -1,9 +1,9 @@
 ---
-description: What's live on Warpcloud, how it's set up, who opened it, and usage
+description: What's live on WarpCloud, how it's set up, who opened it, and usage
 argument-hint: optional, a link, app, form or project
 ---
 
-Show my Warpcloud status: $ARGUMENTS
+Show my WarpCloud status: $ARGUMENTS
 
 Use the warpcloud skill and read `references/status.md`.
 

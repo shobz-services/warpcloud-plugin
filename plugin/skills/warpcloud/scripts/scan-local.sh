@@ -1,5 +1,5 @@
 #!/bin/sh
-# Lists what ties a project to this computer before it moves to Warpcloud:
+# Lists what ties a project to this computer before it moves to WarpCloud:
 # localhost addresses, .env files and the names they set, database and
 # storage libraries, servers that listen on a port, and timers.
 # Usage: scripts/scan-local.sh [project-folder]   (defaults to .)

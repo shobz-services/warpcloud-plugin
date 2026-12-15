@@ -2,9 +2,9 @@
 
 ## The rule
 
-**Done means the Warpcloud URL works.** A run on `localhost` proves the page draws; it proves
+**Done means the WarpCloud URL works.** A run on `localhost` proves the page draws; it proves
 nothing about the app's database, sign-in, Storage, settings or schedules, which exist only on
-Warpcloud. So:
+WarpCloud. So:
 
 - Never tell the person it's ready, working or live because it ran locally.
 - Never hand over a `localhost`, `127.0.0.1` or tunnel (ngrok and the like) address.
@@ -30,7 +30,7 @@ how it's reached, file uploads written to disk, auth callbacks, webhook URLs, ti
 
 ## 2. Map each one
 
-| On this computer | On Warpcloud |
+| On this computer | On WarpCloud |
 | --- | --- |
 | `fetch("http://localhost:3000/api/x")` in browser code | a relative path: `fetch("/api/x")` |
 | An absolute localhost URL in emails, redirects, OAuth `redirect_uri`, CORS | `env.APP.url` (the app's own address), or the address from the plan |
@@ -42,7 +42,7 @@ how it's reached, file uploads written to disk, auth callbacks, webhook URLs, ti
 | `node-cron`, `setInterval` jobs | `schedules` on `deploy` |
 | Webhooks pointed at localhost or a tunnel | the live URL with its path, after deploy |
 | Express, Fastify or Koa with `listen()` | routes in `api/` files, or one `server.js` / `server.ts` fetch handler |
-| Next.js, Vite, Astro | send the source with `package.json`; it's built on Warpcloud (see `references/app-frameworks.md`) |
+| Next.js, Vite, Astro | send the source with `package.json`; it's built on WarpCloud (see `references/app-frameworks.md`) |
 
 Things that can't move as they are (native packages like `sharp` or `bcrypt`, a long-running
 process, files on disk that must last, an outside tool connecting to the database): tell the

@@ -57,4 +57,4 @@ export default async function Dashboard() {
 ```
 
 Not yet: Apple, Microsoft or other sign-in buttons, and an app-specific Google project (Google
-shows Warpcloud's name on its consent screen).
+shows WarpCloud's name on its consent screen).

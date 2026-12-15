@@ -1,4 +1,4 @@
-# Build an app with Warpcloud
+# Build an app with WarpCloud
 
 An app is a folder of files with code behind it. You write the files, call `deploy`, and it's
 live at its own address (`bookings-maya.<links>`) with its own database, Storage, sign-in,
@@ -92,7 +92,7 @@ Never say it works because it ran locally, and never hand over a localhost addre
 
 The URL, one line on what it does, then the Settings lines from the reply (project, database,
 who can open, sign-in, settings and secret names, schedules, Storage) and where to change them.
-The person sees the app in their Warpcloud too: runs, errors, tables, versions, schedules, files.
+The person sees the app in their WarpCloud too: runs, errors, tables, versions, schedules, files.
 
 ## Changing an app later
 

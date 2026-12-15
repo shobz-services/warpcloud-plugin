@@ -1,7 +1,7 @@
 # Make a form or survey
 
 A form is an app with no code: you write its questions, call `form`, and it's live at its own
-address (`rsvp-maya.<links>`). Warpcloud draws the page (phones, keyboards and screen readers
+address (`rsvp-maya.<links>`). WarpCloud draws the page (phones, keyboards and screen readers
 included), checks every answer, keeps each response as a row of the form's own SQLite, and emails
 the person when responses come in. You never write HTML, code or a table for it.
 
@@ -115,7 +115,7 @@ question's `id` when you reword it, so its answers stay in one column.
 SELECT value AS food, COUNT(*) AS n FROM responses, json_each(responses.food) GROUP BY value ORDER BY n DESC;
 ```
 
-- The person sees the same on the form's page in their Warpcloud, with charts, every response,
+- The person sees the same on the form's page in their WarpCloud, with charts, every response,
   a CSV download and links to the files people sent.
 
 ## Agents can answer too

@@ -1,6 +1,6 @@
-# Share with Warpcloud
+# Share with WarpCloud
 
-Warpcloud turns anything you make into a link that opens anywhere: a file, a web page or a
+WarpCloud turns anything you make into a link that opens anywhere: a file, a web page or a
 folder. Pick the type, title and settings yourself, share, then give the link and its settings.
 
 ## When to offer
@@ -54,7 +54,7 @@ Suggest one of them (once) when the file holds client names, prices, contracts o
 
 ## Videos
 
-A shared video plays in Warpcloud's player with Auto, 720p and 360p, and the original as the
+A shared video plays in WarpCloud's player with Auto, 720p and 360p, and the original as the
 download. With `ffmpeg` and `node` in your sandbox, run the encoder `upload` gives you
 (`node encode-video.mjs launch.mp4`) before sharing, upload its `launch-streams/` files in the same
 `upload`, and pass them as `streams`. Otherwise share it as it is: streams are made within a few

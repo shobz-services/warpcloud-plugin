@@ -23,7 +23,7 @@ what needs them.
 | Domain "waiting for DNS" or "it points to …" | The DNS record isn't right yet | Relay the record exactly as `connect_domain` gives it; check again when they say it's added (DNS can take up to a day) |
 | A link answers 401 | It has a password or named viewers | Ask the person for the password, pass it to `read` |
 | "No longer shared" | It was taken offline | `update` with `restore: true` if it's theirs and they want it back |
-| A link or app was taken down | It broke Warpcloud's content rules, or is being reviewed | Tell the person; they can write to support@warpcloud.co |
+| A link or app was taken down | It broke WarpCloud's content rules, or is being reviewed | Tell the person; they can write to support@warpcloud.co |
 
 ## How to debug an app
 

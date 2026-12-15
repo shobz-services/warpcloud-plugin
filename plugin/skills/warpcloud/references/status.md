@@ -23,7 +23,7 @@ Use the Settings lines the tools return, in the person's words, one per line:
 > - Comments on (2 open) · Approve on: Priya approved v2, changed since
 > - Your emails: every open
 >
-> Change any of it by asking me, or in your Warpcloud.
+> Change any of it by asking me, or in your WarpCloud.
 
 Leave out what isn't set. Never show a secret's value (you can't read them anyway): only its
 name and whether it's set.

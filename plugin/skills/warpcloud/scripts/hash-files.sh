@@ -1,5 +1,5 @@
 #!/bin/sh
-# Prints the file list Warpcloud's `upload` tool needs, as JSON:
+# Prints the file list WarpCloud's `upload` tool needs, as JSON:
 #   [{"path": "site/index.html", "size": 1234, "sha256": "ab12..."}, ...]
 # Usage: scripts/hash-files.sh <folder-or-file> [more...]
 # Run it from the folder you will run upload's send command from, so the

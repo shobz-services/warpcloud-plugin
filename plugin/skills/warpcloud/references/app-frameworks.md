@@ -1,7 +1,7 @@
 # Next.js, Vite and packages
 
 Send the project's **source** with its `package.json` (and its lockfile, if there is one): it's
-built on Warpcloud's side, then goes live. Never build it yourself first, and never send
+built on WarpCloud's side, then goes live. Never build it yourself first, and never send
 `node_modules`, `.next`, `dist` or `.env` files. `deploy` answers at once ("Building…"); the
 build takes a minute or two, and the version before it stays live meanwhile. Call `logs` with the
 app to follow it: it shows the build's last lines while it runs, and why it failed if it did.

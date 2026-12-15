@@ -1,19 +1,19 @@
-# Warpcloud plugin
+# WarpCloud plugin
 
-Warpcloud is a personal cloud for you and your AI. **Launch** apps with their own address,
+WarpCloud is a personal cloud for you and your AI. **Launch** apps with their own address,
 database (SQLite or Serverless Postgres), Storage, sign-in and schedules, and forms with no code.
 **Share** files, web pages and folders as live links with passwords, named viewers, comments,
 approvals and stats. All from the chat.
 
 The plugin brings two things:
 
-- **The Warpcloud MCP server** (`https://mcp.warpcloud.co/mcp`): the tools.
+- **The WarpCloud MCP server** (`https://mcp.warpcloud.co/mcp`): the tools.
 - **The `warpcloud` skill**: how to use them well. It asks before it creates (project, database,
   who can open it), shows what it set up, and calls something done only when the live URL works.
 
 ## Install
 
-No key needed anywhere: each app opens a Warpcloud page to sign in, then you choose **Allow**.
+No key needed anywhere: each app opens a WarpCloud page to sign in, then you choose **Allow**.
 
 **Claude Code**
 
@@ -41,7 +41,7 @@ codex mcp login warpcloud
 For the skill too, add the plugin: `codex plugin marketplace add shobz-services/warpcloud-plugin`, or copy
 `skills/warpcloud` into `~/.agents/skills/`.
 
-**Cursor**: the Add to Cursor button on the Connect page of your Warpcloud, or an HTTP MCP server at
+**Cursor**: the Add to Cursor button on the Connect page of your WarpCloud, or an HTTP MCP server at
 the same URL.
 
 **Gemini** (web: Customization, Connected services, + Custom) and **Grok** (grok.com: Connectors,
@@ -70,7 +70,7 @@ other apps. Both share `skills/`. The marketplaces are `.claude-plugin/marketpla
 | `/warpcloud:launch` | Build and launch an app or form: plan, deploy, check it live, hand over |
 | `/warpcloud:share` | Share a file, page or folder as a link |
 | `/warpcloud:status` | What's live, how it's set up, who opened it, usage |
-| `/warpcloud:setup` | Check the connection and see what Warpcloud can do |
+| `/warpcloud:setup` | Check the connection and see what WarpCloud can do |
 
 You don't need them: asking in plain words works the same.
 

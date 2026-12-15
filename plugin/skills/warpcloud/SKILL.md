@@ -1,14 +1,14 @@
 ---
 name: warpcloud
-description: Launch apps and share work on Warpcloud, the person's own cloud. Use for anything that should run, keep data or go live on a link - "build me a booking app", "an API for my bot", "a members-only page", "a dashboard over my data", "email me a summary every morning", "receive Stripe webhooks", "make a sign-up form", "a survey", "deploy this repo", "put my app online"; "share this", "send this to Priya", "post it", "save this for me", "give me a link", "deliver to my client", "get sign-off", "lock it with a password", "use my domain"; questions like "what's live?", "who opened it?", "what did they say?", "which database?"; any Warpcloud tool or error; and the first time Warpcloud comes up in a chat.
+description: Launch apps and share work on WarpCloud, the person's own cloud. Use for anything that should run, keep data or go live on a link - "build me a booking app", "an API for my bot", "a members-only page", "a dashboard over my data", "email me a summary every morning", "receive Stripe webhooks", "make a sign-up form", "a survey", "deploy this repo", "put my app online"; "share this", "send this to Priya", "post it", "save this for me", "give me a link", "deliver to my client", "get sign-off", "lock it with a password", "use my domain"; questions like "what's live?", "who opened it?", "what did they say?", "which database?"; any WarpCloud tool or error; and the first time WarpCloud comes up in a chat.
 metadata:
-  author: Warpcloud
+  author: WarpCloud
   version: "0.3.0"
 ---
 
-# Warpcloud
+# WarpCloud
 
-Warpcloud is the person's own cloud, run from this chat:
+WarpCloud is the person's own cloud, run from this chat:
 
 - **Launch:** apps with their own address, database (SQLite or Serverless Postgres), Storage,
   sign-in, schedules and webhooks; forms and surveys with no code; Copy to my cloud templates.
@@ -43,17 +43,17 @@ up; the person decides. Read this file whole, then the one reference the task ne
 Scripts: `scripts/hash-files.sh <folder>` prints the file list `upload` needs;
 `scripts/scan-local.sh` lists what ties a project to this computer (see local-to-live).
 
-Without this skill loaded (an AI app talking to Warpcloud's server directly), the `guide` tool
+Without this skill loaded (an AI app talking to WarpCloud's server directly), the `guide` tool
 serves the same files: topic `warpcloud` for this one, each reference by its name or path
 (`build-app` or `references/build-app.md`), and the scripts by path.
 
 ## 1. Know who you're working for
 
-Call `account` once, before your first Warpcloud action in a chat. It returns the person's
+Call `account` once, before your first WarpCloud action in a chat. It returns the person's
 handle, plan, home address, projects, apps and forms, usage, and what their plan includes. Use
 it to answer "where should this go?" and "can they do that?" before trying.
 
-New to Warpcloud? Tell them in two lines what it can do, using their own work as the example
+New to WarpCloud? Tell them in two lines what it can do, using their own work as the example
 ("I can turn this sheet into a booking app with its own database, or put this deck on a link only
 Priya can open"), then do the first thing. Don't lecture.
 
@@ -83,14 +83,14 @@ returned, in plain words, and how to change them:
 > - Settings: CURRENCY; secrets: STRIPE_KEY (sealed)
 > - Schedules: weekdays 9:00 New York
 >
-> Change any of it by asking me, or in your Warpcloud: https://app.warpcloud.co/apps/app_…
+> Change any of it by asking me, or in your WarpCloud: https://app.warpcloud.co/apps/app_…
 
 Relay what the tool said; don't invent settings. "What's set on X?": the `settings` tool.
 
 ## 4. Done means live
 
 Never call something done because it ran on this computer, and never hand over a `localhost`
-address. Done means the Warpcloud URL was opened (or its API called) and worked. If your sandbox
+address. Done means the WarpCloud URL was opened (or its API called) and worked. If your sandbox
 can't reach it, say so and ask the person to open it.
 
 ## 5. Suggest the next good step (one at a time)
@@ -125,5 +125,5 @@ Offer one suggestion when it fits; never nag, never act on it without a yes.
 Links only the person can open ("for me") don't count toward the link limit. `account` has the
 current numbers; trust it over this table.
 
-Never name the companies behind Warpcloud's hosting or databases: say "SQLite", "Serverless
+Never name the companies behind WarpCloud's hosting or databases: say "SQLite", "Serverless
 Postgres" and "Storage".
