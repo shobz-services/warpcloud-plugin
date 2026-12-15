@@ -19,5 +19,32 @@
     "share",
     "links",
     "files"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/warpcloud/SKILL.md",
+      "interface": {
+        "displayName": "Warpcloud",
+        "shortDescription": "Launch apps. Share anything.",
+        "longDescription": "Warpcloud is your own cloud, run from the chat. Ask for a booking page that saves requests, a sign-up form or a small tool, and it goes live at its own address with its own database (SQLite or Serverless Postgres), Storage, sign-in for its users and jobs on a schedule. Ask to share a deck, a page or a folder, and it goes on a live link with a password or named viewers, comments, approvals and a log of who opened it. It asks before it creates anything, shows you how it set things up, and calls something done only once the live address works.",
+        "developerName": "Warpcloud",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://warpcloud.co",
+        "privacyPolicyURL": "https://warpcloud.co/privacy",
+        "termsOfServiceURL": "https://warpcloud.co/terms",
+        "defaultPrompt": [
+          "Use Warpcloud to build me a booking page that saves each request.",
+          "Use Warpcloud to share this proposal with acme.com only.",
+          "Use Warpcloud to show what's live and who opened it."
+        ],
+        "brandColor": "#E8572C",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
 }
