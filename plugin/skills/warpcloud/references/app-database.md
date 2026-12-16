@@ -20,8 +20,10 @@ write the SQL the app needs.
 | Where | with the app | the region nearest the person, or `region` (`us-east`, `us-west`, `eu-central`, `eu-west`, `asia`, `oceania`, `south-america`) |
 
 Start in SQLite unless the app clearly needs Postgres. `database: "postgres"` / `"sqlite"` on
-`deploy` (or in warp.json) only overrides the pick. The deploy and `sql` answers say which SQL to
-write from then on ("for you: Postgres SQL").
+`deploy` (or in warp.json) only overrides the pick. Tool answers never name the kind, because
+people can see them: they say **light SQL** (SQLite's) or **full SQL** (Postgres's). The deploy
+and `sql` answers say which to write from then on ("write full SQL"). Use the same words if you
+ever have to mention it.
 
 ## Growing into Postgres
 
@@ -32,8 +34,8 @@ it. Views, triggers, CHECK rules and expression defaults don't come along: the d
 them, make them again with `sql` in Postgres SQL. A move only goes one way (never back to
 SQLite), and a failed move changes nothing. To the person it's "the database was upgraded".
 
-Signs it's time: a `sql` answer says the app's database reads SQLite SQL while you wrote
-Postgres; the person needs search, JSON queries or heavy writes; the database nears its size.
+Signs it's time: a `sql` answer says the app's database takes light SQL while you wrote full
+SQL; the person needs search, JSON queries or heavy writes; the database nears its size.
 
 In the app's plan the line is only:
 
