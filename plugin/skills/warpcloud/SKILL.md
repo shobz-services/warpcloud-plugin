@@ -23,6 +23,7 @@ up; the person decides. Read this file whole, then the one reference the task ne
 | The person wants | Read |
 | --- | --- |
 | An app: something that runs or keeps data | `references/build-app.md` |
+| How any app, page or form looks (always, for a new one) | `references/app-design.md` |
 | Which database, tables, look at or fix data, import or export rows | `references/app-database.md` |
 | A form or survey | `references/make-form.md` |
 | To put a project from this computer online ("deploy this repo") | `references/local-to-live.md` |

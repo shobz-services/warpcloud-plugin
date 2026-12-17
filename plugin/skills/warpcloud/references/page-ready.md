@@ -20,6 +20,8 @@ person needs to decide.
 8. **Readable without scripts.** Key content should render even if JavaScript is slow.
 9. **Light by default.** Use a light theme unless the person asked for dark; respect
    `prefers-color-scheme` if you support both.
+10. **Designed, not default.** A real direction (colors, display font, art, motion), per
+   `references/app-design.md`. A gray page with a white card is not ready.
 
 ## Then share
 

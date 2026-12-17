@@ -65,7 +65,10 @@ export async function POST(request, { env }) {
 - Next.js, Vite, TypeScript, npm packages: `references/app-frameworks.md`.
 - Tables, SQL, which database: `references/app-database.md`.
 
-Rules that always apply: a clean, mobile-first, light page (see `references/page-ready.md`); validate every
+Make it look designed, never a default: read `references/app-design.md` before you write the first
+page (pick a direction, a hero with art, chips over dropdowns, designed empty and success states).
+
+Rules that always apply: mobile first and light by default (see `references/page-ready.md`); validate every
 input on the server; bind SQL values with `?`; check the signed-in user on the server in every
 route that touches their data; secrets in `secrets`, never in files.
 
