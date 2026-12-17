@@ -20,6 +20,7 @@ questions. Skip it for changes to an app that already exists.
 > - **Database:** its own, with a `bookings` table
 > - **Who can open it:** anyone with the link; only you see the bookings list (you sign in)
 > - **It needs from you:** your Stripe secret key (I'll keep it sealed)
+> - **Uses from your account:** OPENAI_API_KEY *(an account secret it already has)*
 > - **Runs on its own:** a reminder email every weekday at 9:00 your time
 
 Fill every line from what they said; leave out lines that don't apply. Decisions only the person
@@ -103,6 +104,7 @@ The person sees the app in their WarpCloud too: runs, errors, tables, versions, 
   first, run its command (or `inline: true`), edit, then `deploy` with `app`. Never rewrite an
   app from memory: you'd lose what's there.
 - Settings or secrets only: `deploy` with `app` and `env` / `secrets` (null removes one).
+- Account secrets (a key saved once for several apps): see "Account secrets" below.
 - Data: `sql` (see `references/app-database.md`). Ask before deleting or changing data in bulk.
 - Broken: `logs` with `problems: true`. A bad deploy: `update_app` with `pinned_version` set to
   the last good version puts it back at once; `pinned_version: null` after the fix.
@@ -110,6 +112,24 @@ The person sees the app in their WarpCloud too: runs, errors, tables, versions, 
 - New address, name, project, who can open it, who may sign in: `update_app` (old addresses
   keep forwarding). Ask before `public`.
 - Templates (Copy to my cloud), using or making one: `references/app-templates.md`.
+
+## Account secrets
+
+A key the person uses in several apps (OPENAI_API_KEY, RESEND_API_KEY) can be saved once on the
+account with `account_secrets`, instead of in each app. `account` lists the names (never values).
+
+- **Which apps get it** is the person's choice: the apps picked (`apps`, the default: none until
+  picked) or every app, now and later (`all_apps: true`; confirm first, because copies of other
+  people's templates would get it too).
+- **From the app's side:** `account_secrets: { OPENAI_API_KEY: true }` on `deploy` (new or
+  existing app), `update_app` or `copy`; `false` stops it.
+- **The app's own secret wins** over the account's of the same name. To switch an app to the
+  account's, remove its own (`secrets: { NAME: null }`) once the person agrees.
+- A change to an account secret reaches every app using it at once: no deploy.
+- When an app needs a key: if the account has it, ask "Use your account's OPENAI_API_KEY for this
+  app?"; if not, ask for the key, and when another app of theirs needs the same one, offer to save
+  it on the account. Never invent a value, never echo one back.
+- The code reads it like any secret: `env.OPENAI_API_KEY` (or `process.env`).
 
 ## Not yet
 

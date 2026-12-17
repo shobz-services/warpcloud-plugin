@@ -34,7 +34,8 @@
   - Always bind values; never build SQL from what visitors send.
 - `env.STORAGE`: the app's files (see `references/app-storage.md`).
 - `env.AUTH`: sign-in for the people using the app (see `references/app-sign-in.md`).
-- `env.NAME`: the person's settings (`env` in `deploy`) and secrets (`secrets` in `deploy`).
+- `env.NAME`: the person's settings (`env` in `deploy`) and secrets (`secrets` in `deploy`), plus
+  the account secrets the app uses (`account_secrets`; the app's own secret of the same name wins).
   Secrets are sealed: nobody can read them back, only the app's code.
 - `env.ASSETS.fetch(request)`: the app's static files.
 - `env.APP`: `{ id, name, url, database }` (`"sqlite"` or `"postgres"`). Use `env.APP.url` for
