@@ -64,6 +64,21 @@ download. With `ffmpeg` and `node` in your sandbox, run the encoder `upload` giv
 `upload`, and pass them as `streams`. Otherwise share it as it is: streams are made within a few
 minutes, and it plays as uploaded until then. Never block a share on this.
 
+## Word, PowerPoint and Excel files
+
+They open in viewers made for them (pages and a reading view, a deck with notes, a grid of sheets)
+with nothing else from you. To make the pages exactly as they print, send a PDF along:
+
+1. If `soffice --version` works in your sandbox: `soffice --headless --convert-to pdf deck.pptx`
+   (writes `deck.pdf`). A spreadsheet your script wrote: recalculate it first (open and save it
+   with LibreOffice, or your library's recalc), or its formulas show no value.
+2. `upload` the file and its PDF together, then `share` with `preview: "deck.pdf"`. The PDF isn't
+   a file of the link; it is the file's pages and its card picture. Same for `update`.
+3. No LibreOffice, or it fails: share the file alone. Never block a share on this.
+
+Older formats (.doc, .ppt, .xls, OpenDocument) show only with that PDF; without it, people
+download them.
+
 ## After sharing
 
 Reply with the link, then the Settings lines the tool returned (project, who can open it,
