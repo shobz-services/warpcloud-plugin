@@ -52,9 +52,16 @@ Call `form` with `form` as one object:
   when left out, like `are_you_coming` above: use that id in `showIf`).
 - **submit**: the button's words. **thanks**: `{ "title", "message" }`, or
   `{ "redirect": "https://…" }` to send people on.
-- **accent**: one colour for buttons and picks, `"#rrggbb"`. Leave it out for black and white.
-- **cover**: a picture across the top: send it in `files` (`cover.jpg`, base64) and name it here,
-  or give an https address.
+- **accent**: the form's colour, `"#rrggbb"`: its panel, art, buttons and picks. Pick one that fits
+  the subject (coral for a party, deep green for a wedding, cobalt for a launch); left out, one is
+  picked from the title.
+- **font**: `"modern"` (clean, the default), `"elegant"` (serif titles: weddings, studios, invitations)
+  or `"friendly"` (round and bold: parties, community, kids).
+- **cover**: a photo for the panel beside the questions (on phones, above them): send it in `files`
+  (`cover.jpg`, base64) and name it here, or give an https address. Without one, WarpCloud draws art
+  in the form's colours. Use the person's own photo when they have one.
+- **look**: `"vivid"` (colour and art, the default) or `"quiet"` (white paper, for a plain form
+  the person asks for).
 - **signIn**: `true` makes people confirm their email with a code first; their email is kept with
   the response. **onePerPerson**: `true` (with signIn) allows one response per person.
 
