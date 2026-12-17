@@ -28,17 +28,17 @@ file one tap away. The client never signs up. Each client gets their own project
 
 For a single file, share it on its own into the client's project.
 
-`for: "client"` turns on three things. **Comments**: the client clicks the exact spot they mean (a
+`for: "client"` turns on two things. **Comments**: the client clicks the exact spot they mean (a
 page, a slide, a moment in a video, a cell, a point on a picture) and writes there; others can reply,
 and the person hears about it by email: by default one email an hour at most, covering all their
 links. **Approve or Suggest changes** sit at the bottom of the link, as in Figma: Approve is the
 sign-off, and suggesting changes needs a comment (their pinned ones, or a note that becomes one). A
 decision emails the person at once ("Priya approved Logo round 2"), with any comments waiting. They
 can change their review later. The person picks how these emails come (one an hour, as it happens,
-or none) under Emails in the web app; you can't change it for them. **Open alerts** email the person
-every time it's opened.
+or none) under Emails in the web app; you can't change it for them. Opens send no email: `stats` and
+the link's page show who opened it.
 Say it in the hand-over note: "Comment right on anything you'd change and press Suggest changes,
-or Approve when it's good." Turn any of them off with `comments: false`, `approvals: false` or `alerts`.
+or Approve when it's good." Turn either off with `comments: false` or `approvals: false`.
 
 **Asking for a review by email** ("send it to Priya for sign-off", "ask Raj and Priya to review it"):
 pass `review` with their emails to `update` (right after sharing, or any time), plus a short `message`
