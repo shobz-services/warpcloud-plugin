@@ -20,9 +20,9 @@ folder. Pick the type, title and settings yourself, share, then give the link an
 | They said | `for` | Result |
 | --- | --- | --- |
 | "save this", "for me", "keep this" | `me` | Only they can open it. Doesn't count toward their link limit. |
-| "send to Priya", "share with someone" | `person` | Anyone with the link; the URL ends in a random code. Emails them on first open. |
-| "send to my client", "deliver to Acme" | `client` | Anyone with the link, with comments, Approve and an email on every open. See `references/client-delivery.md`. |
-| "share with the team" | `team` | Anyone with the link; a daily digest email. |
+| "send to Priya", "share with someone" | `person` | Anyone with the link; the URL ends in a random code. |
+| "send to my client", "deliver to Acme" | `client` | Anyone with the link, with comments and Approve. See `references/client-delivery.md`. |
+| "share with the team" | `team` | Anyone with the link, with comments. |
 | "post it", "make it public", "publish" | `public` | Clean URL that can show up on Google. **Ask first.** |
 
 If unsure, use `person`. **Into a project others can open, leave `for` out**: the link follows
@@ -69,7 +69,7 @@ minutes, and it plays as uploaded until then. Never block a share on this.
 Reply with the link, then the Settings lines the tool returned (project, who can open it,
 protection, comments, approvals, the person's emails) and how to change them. For example:
 "Here's the link: https://maya.warpcloud.link/q3-report-7hx2mp. Anyone with the link can open it;
-you'll get an email the first time it's opened. Want a password on it?" If they're sending it to
+`stats` shows who opened it. Want a password on it?" If they're sending it to
 someone, offer a two-sentence message to go with it, in their voice.
 
 ## Changing a link (never share twice)
@@ -79,7 +79,7 @@ or `batch`. The URL stays; everyone who has it sees the new version.
 
 - Settings without new content: `title`, `for`, `expires_at`, `password`, `viewers`,
   `max_opens`, `downloads`, `display` (`raw` opens the file itself, for embeds), `show_versions`,
-  `comments`, `approvals`, `alerts` (null removes a setting where it can be removed).
+  `comments`, `approvals` (null removes a setting where it can be removed).
 - "Go back to the old one": `pinned_version: 2`. "Save it but don't show them yet": new content
   plus `pinned_version` set to the version they see now. `pinned_version: null` shows the latest.
 - Updates are quiet. Only when the person asks to let people know, pass `notify: true` and a short

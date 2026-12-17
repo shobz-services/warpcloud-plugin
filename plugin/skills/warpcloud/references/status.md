@@ -21,7 +21,6 @@ Use the Settings lines the tools return, in the person's words, one per line:
 > - Project: Acme · version 3 (2 earlier, hidden from visitors)
 > - Who can open: only ana@acme.com and ben@acme.com
 > - Comments on (2 open) · Approve on: Priya approved v2, changed since
-> - Your emails: every open
 >
 > Change any of it by asking me, or in your WarpCloud.
 
