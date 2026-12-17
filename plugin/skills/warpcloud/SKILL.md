@@ -69,7 +69,7 @@ The person must never be surprised by where something went or how it was set up.
 | Which project | Only Home exists: use Home and say so. They have others and didn't name one: ask once, listing them plus Home. Keep the answer for the rest of the chat. |
 | Database | Always "its own" in an app's plan, with its tables. WarpCloud picks the kind from the code and upgrades it when the code needs it; never name the kind (app-database). |
 | Who can open it | Default: anyone with the link. Ask before **public** (it can show up on Google); suggest protection when it holds personal or client data (access). |
-| Secrets (API keys, tokens) | Ask the person for each one. Never invent one, never put one in a file. |
+| Secrets (API keys, tokens) | First look at the account's secrets (`account` lists them): if it has the one the app needs, ask "Use your account's OPENAI_API_KEY?" instead of asking for the key again. Otherwise ask the person for each one, and offer to save a key several apps need once on the account (`account_secrets`). Never invent one, never put one in a file or a reply. |
 | Always ask first | Making anything public; deleting or overwriting data, files or links; removing people; emailing people (`notify`, `review`); a paid feature they haven't used. |
 
 ## 3. Show what you set up
@@ -81,7 +81,7 @@ returned, in plain words, and how to change them:
 > - Project: Home
 > - Database: its own (tables: bookings)
 > - Who can open: anyone with the link; sign-in for its users: anyone with an email
-> - Settings: CURRENCY; secrets: STRIPE_KEY (sealed)
+> - Settings: CURRENCY; secrets: STRIPE_KEY (sealed); from your account's secrets: OPENAI_API_KEY
 > - Schedules: weekdays 9:00 New York
 >
 > Change any of it by asking me, or in your WarpCloud: https://app.warpcloud.co/apps/app_…
