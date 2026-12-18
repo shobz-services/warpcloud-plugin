@@ -73,4 +73,4 @@ without reaching the code.
 `spa` serves `index.html` for unknown paths (single-page apps with their own router). `env`
 lists the settings and secrets the app needs: `deploy` says which ones aren't set yet.
 `database` (`"sqlite"` or `"postgres"`) overrides the kind picked from the code; `"postgres"` on a SQLite
-app moves its data with that version (`references/app-database.md`).
+app moves its data with that version (paid plans only; Free is SQLite only, see `references/app-database.md`).
