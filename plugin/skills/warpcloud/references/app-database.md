@@ -10,13 +10,20 @@ you deploy: Postgres when it speaks Postgres (a Postgres ORM dialect or client, 
 SQL like `jsonb`, `::` casts, `serial`, `ILIKE`, full-text search), SQLite otherwise. You just
 write the SQL the app needs.
 
+**Free plan: SQLite only.** Postgres needs the Starter plan ($5 a month). On Free, write SQLite
+SQL (a Postgres ORM or client in the code is refused): port Postgres code to SQLite (Drizzle's
+`sqlite-proxy`, `?` placeholders, `TEXT` for JSON, `INTEGER PRIMARY KEY` for `serial`). Only when
+the app truly needs Postgres (see the table), tell the person "this app's database needs the
+Starter plan" with https://warpcloud.co/pricing, and deploy again once they've upgraded.
+
 ## Which SQL to write
 
 | | SQLite (most apps) | Postgres |
 | --- | --- | --- |
 | Good for | bookings, lists, forms, dashboards, members' data, small APIs | `jsonb` queries, arrays, full-text search (`tsvector`), `uuid`s, window functions over big tables, many people writing at the same moment all day, or the person brings a Postgres schema |
 | Ready | the moment the app deploys | the moment the app deploys; sleeps after 5 idle minutes and wakes on the next query (about half a second) |
-| Size | 500 MB Free, 10 GB paid | same; Free also has 100 hours awake a month |
+| Plans | every plan | Starter and up |
+| Size | 500 MB Free, 10 GB paid | 10 GB |
 | Where | with the app | the region nearest the person, or `region` (`us-east`, `us-west`, `eu-central`, `eu-west`, `asia`, `oceania`, `south-america`) |
 
 Start in SQLite unless the app clearly needs Postgres. `database: "postgres"` / `"sqlite"` on
@@ -25,7 +32,7 @@ write from then on ("for you: Postgres SQL").
 
 ## Growing into Postgres
 
-An app that started on SQLite moves on its own when it needs to: write the new version's queries
+On a paid plan, an app that started on SQLite moves on its own when it needs to: write the new version's queries
 and schema for Postgres and deploy it. That deploy copies every table and row into Postgres
 (the app takes no changes for those seconds), checks the counts, and the new version goes live on
 it. Views, triggers, CHECK rules and expression defaults don't come along: the deploy names

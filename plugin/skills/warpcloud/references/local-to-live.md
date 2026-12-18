@@ -35,7 +35,7 @@ how it's reached, file uploads written to disk, auth callbacks, webhook URLs, ti
 | `fetch("http://localhost:3000/api/x")` in browser code | a relative path: `fetch("/api/x")` |
 | An absolute localhost URL in emails, redirects, OAuth `redirect_uri`, CORS | `env.APP.url` (the app's own address), or the address from the plan |
 | `.env` values | plain ones in `env`, keys and tokens in `secrets` on `deploy`. Never send the `.env` file |
-| `DATABASE_URL` to a local Postgres, `pg`, Prisma | Postgres (`database: "postgres"`) through `env.DB`, or Drizzle pg-proxy (see `references/app-database.md`) |
+| `DATABASE_URL` to a local Postgres, `pg`, Prisma | Paid plans: Postgres (`database: "postgres"`) through `env.DB`, or Drizzle pg-proxy. Free: port to SQLite, or the app needs Starter (see `references/app-database.md`) |
 | A `.db` / `.sqlite` file, better-sqlite3 | SQLite through `env.DB`; copy its rows in with `sql` (see `references/app-database.md`) |
 | Uploads written to `./uploads` | `env.STORAGE` |
 | Its own login (NextAuth, Passport, a users table with passwords) | built-in sign-in `env.AUTH` (see `references/app-sign-in.md`); or keep theirs and update its callback URL to the live address |
