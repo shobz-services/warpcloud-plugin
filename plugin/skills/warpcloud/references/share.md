@@ -54,7 +54,8 @@ Suggest one of them (once) when the file holds client names, prices, contracts o
    once with the batch. With an `index.html` at the top it becomes a web page (`spa: true` for
    single-page apps); otherwise a folder people browse and download, with its `README.md` as the
    cover. Something that needs a server or a database is an app: see `references/build-app.md`.
-4. A short human `title`. `slug` only if the person wants particular words in the URL.
+4. A short human `title`. `slug` only if the person wants particular words in the URL (they can
+   rename it later).
 
 ## Videos
 
@@ -95,6 +96,8 @@ or `batch`. The URL stays; everyone who has it sees the new version.
 - Settings without new content: `title`, `for`, `expires_at`, `password`, `viewers`,
   `max_opens`, `downloads`, `display` (`raw` opens the file itself, for embeds), `show_versions`,
   `comments`, `approvals` (null removes a setting where it can be removed).
+- A new name for the URL ("call it acme-deck"): `slug`. The link moves there and the old URL
+  keeps forwarding, so links already sent still work. Non-public links keep their random ending.
 - "Go back to the old one": `pinned_version: 2`. "Save it but don't show them yet": new content
   plus `pinned_version` set to the version they see now. `pinned_version: null` shows the latest.
 - Updates are quiet. Only when the person asks to let people know, pass `notify: true` and a short
