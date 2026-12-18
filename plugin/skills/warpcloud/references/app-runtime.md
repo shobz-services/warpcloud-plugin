@@ -49,6 +49,20 @@ requests and connections a minute on Free and 10,000 on paid plans; past that `f
 429 with `Retry-After: 60`, so batch work or space it out. Port 25 is closed: send mail with an
 email service's API (or its port 587 or 465).
 
+## Speed: what's kept near visitors
+
+Static files are kept near visitors until the next deploy, and build files named by their
+contents (`/assets/index-BZ3x9k1a.js`, `/_next/static/…`) stay in browsers for a year. The code's
+answers are fresh every time unless it says otherwise: for a page or `GET` route that is the
+same for everyone (a landing page, a menu, a public list), send
+`Cache-Control: public, s-maxage=60` (seconds it may be up to out of date) and repeat visits
+are answered without running the code: much faster, and it keeps working under heavy traffic.
+Never on answers that depend on who's asking: those kept copies only go to visitors with no
+cookie, sign-in or `Authorization` header, and nothing with `Set-Cookie`, `private`,
+`no-store` or a `Vary` other than `Accept-Encoding` is kept. A deploy, setting or secret change
+starts fresh. Paths that only scanners try (`.php`, `/wp-admin`, `/.env`, `/.git`) get a 404
+without reaching the code.
+
 ## warp.json (all optional)
 
 ```json

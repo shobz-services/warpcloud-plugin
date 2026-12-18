@@ -60,6 +60,8 @@ export async function POST(request, { env }) {
 
 - What the code gets (`env.DB`, `env.STORAGE`, `env.AUTH`, settings, `server.js`, outgoing
   requests): read `references/app-runtime.md`.
+- Pages and `GET` routes that are the same for every visitor: add
+  `Cache-Control: public, s-maxage=60` so repeat visits skip the code (app-runtime: Speed).
 - Accounts or private data: `references/app-sign-in.md`.
 - Uploads and files: `references/app-storage.md`.
 - "Every morning", webhooks: `references/app-schedules.md`.
