@@ -59,11 +59,13 @@ Suggest one of them (once) when the file holds client names, prices, contracts o
 
 ## Videos
 
-A shared video plays in WarpCloud's player with Auto, 720p and 360p, and the original as the
-download. With `ffmpeg` and `node` in your sandbox, run the encoder `upload` gives you
-(`node encode-video.mjs launch.mp4`) before sharing, upload its `launch-streams/` files in the same
-`upload`, and pass them as `streams`. Otherwise share it as it is: streams are made within a few
-minutes, and it plays as uploaded until then. Never block a share on this.
+A shared video plays in WarpCloud's player, with the original as the download. Most videos (an
+H.264 MP4 up to 1080p) play as they are. Others get streaming versions (720p and 360p, for phones
+and slow connections), made the first time someone plays them. With `ffmpeg` and `node` in your
+sandbox, always run the encoder `upload` gives you (`node encode-video.mjs launch.mp4`) before
+sharing: if the video needs streams it writes them to `launch-streams/`; upload those files in the
+same `upload` and pass them as `streams`, so they play the moment it's shared. If it says the video
+plays as it is, share it alone. No ffmpeg, or it fails: share it as it is. Never block a share on this.
 
 ## Word, PowerPoint and Excel files
 
