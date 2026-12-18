@@ -23,7 +23,8 @@ app to follow it: it shows the build's last lines while it runs, and why it fail
   ```
 
   Settings and secrets are also in `process.env`. Images are served as they are (`next/image`
-  doesn't resize them), and `revalidate` timers don't cache: pages are always fresh.
+  doesn't resize them). `revalidate` timers don't refresh pages in the background: to keep a page
+  for everyone, send `Cache-Control: public, s-maxage=N` (app-runtime: Speed).
 - **Vite, Astro, or any `build` script**: it runs, and its output folder (`dist`, `build` or
   `out`) is served. A single-page app's routes show `index.html`. Server code goes beside it as
   `api/*.ts` or `server.ts`.
