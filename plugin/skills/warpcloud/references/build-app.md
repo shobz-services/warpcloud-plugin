@@ -75,7 +75,10 @@ route that touches their data; secrets in `secrets`, never in files.
 
 ## 3. Deploy
 
-- Small apps (and a framework project's source): `deploy` with `files` and each file's `content`.
+- Next.js, Vite, TypeScript or npm packages: build it here first when your shell has Node 20+
+  (see `references/app-frameworks.md`), then upload and deploy the build's output.
+- Small apps (and a framework project's source, when you can't build here): `deploy` with
+  `files` and each file's `content`.
 - Many or big files (images, fonts): `upload` first, run its command, then `deploy` with `batch`.
 - New app: pass `name`, `project`, `database` and `for` exactly as agreed in the plan, plus `env`
   (plain settings) and `secrets`. Existing app: pass `app` and the **whole** new set of files.

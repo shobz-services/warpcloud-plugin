@@ -1,10 +1,22 @@
 # Next.js, Vite and packages
 
-Send the project's **source** with its `package.json` (and its lockfile, if there is one): it's
-built on WarpCloud's side, then goes live. Never build it yourself first, and never send
-`node_modules`, `.next`, `dist` or `.env` files. `deploy` answers at once ("Building…"); the
-build takes a minute or two, and the version before it stays live meanwhile. Call `logs` with the
-app to follow it: it shows the build's last lines while it runs, and why it failed if it did.
+These need a build before they go live. Build here when you can: it's faster, you see the errors
+at once, and it doesn't count toward the plan's builds a day.
+
+1. **Your shell has Node 20 or newer** (`node -v`): run WarpCloud's build script on the project
+   folder:
+   `curl -fsSL https://app.warpcloud.co/tools/build-app.mjs -o /tmp/build-app.mjs && node /tmp/build-app.mjs <project folder>`.
+   It builds a copy (the project isn't changed), the way WarpCloud would, into
+   `<project>/.warpcloud/build`, and prints that folder's files as JSON. Pass that list as
+   `upload`'s files, run its command, then `deploy` with its `batch` and nothing else from the
+   project (`.build.json` must go with it). A build error is the project's own: fix it and run
+   the script again. Use only this script: output you built another way isn't accepted.
+2. **No Node, the script can't be fetched, or the upload host can't be reached**: send the
+   project's **source** with its `package.json` (and its lockfile, if there is one), and it's
+   built on WarpCloud's side. Never send `node_modules`, `.next`, `dist`, `.warpcloud` or `.env`
+   files. `deploy` answers at once ("Building…"); the build takes a minute or two, and the version
+   before it stays live meanwhile. Call `logs` with the app to follow it: it shows the build's
+   last lines while it runs, and why it failed if it did.
 
 - **Next.js** (a `next` dependency): App Router with server components, server actions, route
   handlers (`app/api/…/route.ts`) and `middleware.ts`; or the Pages Router
@@ -36,5 +48,6 @@ app to follow it: it shows the build's last lines while it runs, and why it fail
   into `api/` files, or into one `server.ts` fetch handler (Hono is a close fit).
 - Database libraries that need a connection string (Prisma, pg Pool, Sequelize, TypeORM,
   better-sqlite3) don't work: use `env.DB`, or Drizzle through it (see `references/app-database.md`).
-- A build that fails keeps the version before it live. Read the problem in `logs`, fix the
-  source, deploy again. Free plans get 20 builds a day.
+- A build on WarpCloud's side that fails keeps the version before it live. Read the problem in
+  `logs`, fix the source, deploy again. Free plans get 20 of those a day; builds made here with
+  the script don't count.
