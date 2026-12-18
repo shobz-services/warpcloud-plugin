@@ -25,7 +25,11 @@ Name the subject's mood in a few words, then choose one direction and commit to 
   person asks for it.
 - One accent carries buttons, picks, links and highlights; the second color appears in art and
   small touches only. Make tints for surfaces: `color-mix(in oklab, var(--accent) 12%, white)`.
-- Fonts from Google Fonts: one `<link>` with `display=swap` and both families. Titles big and
+- Fonts from Google Fonts: one `<link>` with `display=swap` and both families, plus
+  `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>`. Best practice when you can:
+  ship the two fonts with the app instead (woff2, latin subset, only the weights used),
+  `@font-face` with `font-display: swap`, and `<link rel="preload" as="font" type="font/woff2"
+  crossorigin>` for the title font. First paint on phones then comes up to a second sooner. Titles big and
   tight (`clamp(2.5rem, 7vw, 4.5rem)`, `letter-spacing: -0.03em`, `text-wrap: balance`); text 16
   to 18px, line height 1.5 to 1.6.
 
