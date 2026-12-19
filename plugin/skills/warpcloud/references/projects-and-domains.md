@@ -42,7 +42,8 @@ for the same client.
    address it would get, like `maya.<links>/acme/`, and whether their plan allows subdomains.
 2. Ask in one line: "I'll put Acme at maya.warpcloud.link/acme/. OK, or another name?" Offer
    their own subdomain (`acme.<links>`) only on a paid plan.
-3. Create it with what they confirmed: `path`, or `subdomain` for their own subdomain. Add
+   In AI apps that draw a form or a card, `create_project` asks for you: skip this step.
+3. Create it with what they confirmed (`confirmed: true`): `path`, or `subdomain` for their own subdomain. Add
    `for: "client"` when the client should see everything shared into it (front page and links);
    otherwise it stays private until they share it, and single links can still be sent on their own.
 4. Reply with the address and its Settings lines (front page for whom, protection).

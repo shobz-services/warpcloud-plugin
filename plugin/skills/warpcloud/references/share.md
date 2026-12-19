@@ -1,7 +1,8 @@
 # Share with WarpCloud
 
 WarpCloud turns anything you make into a link that opens anywhere: a file, a web page or a
-folder. Pick the type, title and settings yourself, share, then give the link and its settings.
+folder. Pick the type, title and settings, confirm them with the person in one line, share, then
+give the link and its settings.
 
 ## When to offer
 
@@ -9,7 +10,7 @@ folder. Pick the type, title and settings yourself, share, then give the link an
 - You just made something worth handing over (a page, report, deck, PDF, dataset). Offer once:
   "Want a link for this?" Never nag, and never share without a yes unless they asked.
 
-## Before you share: two quick choices
+## Before you share: two choices, then the person's OK
 
 - **Where it goes.** Links go to the person's home unless you pass `project`. Pick the project
   from what they said ("send this to Acme" → Acme). If they have projects and it isn't clear,
@@ -31,6 +32,16 @@ goes in it private too: to send one thing from it, pass `for` (a link of its own
 the whole project (see `references/projects-and-domains.md`). Passwords, named people, view limits and expiry:
 see `references/access.md`.
 Suggest one of them (once) when the file holds client names, prices, contracts or personal data.
+
+**Then the person confirms, before anything is created.** `share` makes nothing on its first
+call: it shows the plan as a form or card in AI apps that draw them. Otherwise it returns the plan
+as text ("Not made yet"): show it in one line and wait for OK:
+
+> I'll share **proposal.pdf** as …/acme-proposal in Acme: anyone with the link, no end date.
+> OK? Or change the name, who can open it, add a password or an end date.
+
+Then call `share` again with their changes and `confirmed: true`. Never share first and fix the
+settings after, and never send them to the web app to set them.
 
 ## How to share
 

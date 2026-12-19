@@ -22,7 +22,11 @@ Use the Settings lines the tools return, in the person's words, one per line:
 > - Who can open: only ana@acme.com and ben@acme.com
 > - Comments on (2 open) · Approve on: Priya approved v2, changed since
 >
-> Change any of it by asking me, or in your WarpCloud.
+> Want me to change anything? I can add an expiry date, give it its own name like
+> /q3-report, or turn on download.
+
+Then offer the changes the tool listed, as one quick choice, and make the one they pick with
+that tool. Don't send them to the web app to change a setting.
 
 Leave out what isn't set. Never show a secret's value (you can't read them anyway): only its
 name and whether it's set.
