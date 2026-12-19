@@ -27,7 +27,7 @@ Links in a project follow its access, the way files in a shared Drive folder do.
 - **Share into it:** `share` with `project` and **no `for`**: the link follows the project
   (private while the project is only for the person).
 - **Share one file on its own** ("just send Ana the contract", a private draft in a public
-  project): pass `for` to that link. Access other than the project's is the link's own and, when
+  project): send `for` to that link. Access other than the project's is the link's own and, when
   others can open it, a live link of its own.
 - **Put it back** ("same as the project again"): `update` with `follow_project: true`.
   `follow_project: false` keeps a link's own access even when it matches the project's.
@@ -70,5 +70,5 @@ the project (leave project out for Home). Every plan includes some: 1 on Free (i
   any problem it reports.
 - Once live, the project's links use the new address and links already sent keep working. Don't
   re-share anything.
-- "Connected to another account": the error names a TXT record that proves it's theirs; pass it
+- "Connected to another account": the error names a TXT record that proves it's theirs; give it
   on, then connect again once it's added. To stop using it: `connect_domain` with `remove: true`.

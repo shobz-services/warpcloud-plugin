@@ -41,7 +41,7 @@ how it's reached, file uploads written to disk, auth callbacks, webhook URLs, ti
 | `node-cron`, `setInterval` jobs | `schedules` on `deploy` |
 | Webhooks pointed at localhost or a tunnel | the live URL with its path, after deploy |
 | Express, Fastify or Koa with `listen()` | routes in `api/` files, or one `server.js` / `server.ts` fetch handler |
-| Next.js, Vite, Astro | build it here with WarpCloud's build script, or send the source with `package.json` (see `references/app-frameworks.md`) |
+| Next.js, Vite, Astro | send the source with `package.json` and it's built on WarpCloud (see `references/app-frameworks.md`) |
 
 Things that can't move as they are (native packages like `sharp` or `bcrypt`, a long-running
 process, files on disk that must last, an outside tool connecting to the database): tell the
@@ -55,8 +55,8 @@ schedules, and the list of changes from step 2. Wait for "OK".
 
 ## 4. Deploy
 
-Make the changes, then `deploy`: a project that needs a build goes up as the build script's output
-(see `references/app-frameworks.md`), anything else with its source (never `node_modules`, build
+Make the changes, then `deploy`. A project that needs a build follows
+`references/app-frameworks.md`; anything else goes up as its source (never `node_modules`, build
 output or `.env`).
 Set `env` and `secrets` in the same call. If there's local data to keep, create the tables and
 copy the rows with `sql`, and say how many came over.
@@ -64,8 +64,8 @@ copy the rows with `sql`, and say how many came over.
 ## 5. Check it live
 
 1. Building? `logs` until it's done.
-2. Open the live URL and call one API route with test data (`curl -sS -i <url>/api/…`, or your
-   web fetch tool); delete the test row with `sql`.
+2. Open the live URL and call one API route with test data (with your web fetch tool); delete the
+   test row with `sql`.
 3. Anything wrong: `logs` with `problems: true`, fix, deploy again.
 4. Webhooks: tell the person the exact URL to paste into the service's settings.
 

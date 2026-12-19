@@ -12,7 +12,7 @@ give the link and its settings.
 
 ## Before you share: two choices, then the person's OK
 
-- **Where it goes.** Links go to the person's home unless you pass `project`. Pick the project
+- **Where it goes.** Links go to the person's home unless you send `project`. Pick the project
   from what they said ("send this to Acme" → Acme). If they have projects and it isn't clear,
   ask once, listing them plus "Home". Keep the answer for the rest of the chat. Making a project,
   addresses and own domains: see `references/projects-and-domains.md`.
@@ -28,7 +28,7 @@ give the link and its settings.
 
 If unsure, use `person`. **Into a project others can open, leave `for` out**: the link follows
 the project's access and is part of its one live link. A project only for the person keeps what
-goes in it private too: to send one thing from it, pass `for` (a link of its own), or offer to share
+goes in it private too: to send one thing from it, send `for` (a link of its own), or offer to share
 the whole project (see `references/projects-and-domains.md`). Passwords, named people, view limits and expiry:
 see `references/access.md`.
 Suggest one of them (once) when the file holds client names, prices, contracts or personal data.
@@ -74,7 +74,7 @@ H.264 MP4 up to 1080p) play as they are. Others get streaming versions (720p and
 and slow connections), made the first time someone plays them. With `ffmpeg` and `node` in your
 sandbox, always run the encoder `upload` gives you (`node encode-video.mjs launch.mp4`) before
 sharing: if the video needs streams it writes them to `launch-streams/`; upload those files in the
-same `upload` and pass them as `streams`, so they play the moment it's shared. If it says the video
+same `upload` and send them as `streams`, so they play the moment it's shared. If it says the video
 plays as it is, share it alone. No ffmpeg, or it fails: share it as it is. Never block a share on this.
 
 ## Word, PowerPoint and Excel files
@@ -112,7 +112,7 @@ or `batch`. The URL stays; everyone who has it sees the new version.
   keeps forwarding, so links already sent still work. Non-public links keep their random ending.
 - "Go back to the old one": `pinned_version: 2`. "Save it but don't show them yet": new content
   plus `pinned_version` set to the version they see now. `pinned_version: null` shows the latest.
-- Updates are quiet. Only when the person asks to let people know, pass `notify: true` and a short
+- Updates are quiet. Only when the person asks to let people know, send `notify: true` and a short
   `message` in their voice.
 - `unshare` takes a link offline (frees a live-link slot). Ask first. `update` with
   `restore: true` brings it back at the same URL.
@@ -122,7 +122,7 @@ or `batch`. The URL stays; everyone who has it sees the new version.
 
 `read` brings a link's content back into the chat ("update the proposal at …"). `list` finds the
 person's links (`status: "archived"` shows what was unshared). Someone else's protected link: ask
-the person for the password, then pass it to `read`.
+the person for the password, then give it to `read`.
 
 ## Safety
 

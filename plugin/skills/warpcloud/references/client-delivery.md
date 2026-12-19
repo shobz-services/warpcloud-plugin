@@ -41,7 +41,7 @@ Say it in the hand-over note: "Comment right on anything you'd change and press 
 or Approve when it's good." Turn either off with `comments: false` or `approvals: false`.
 
 **Asking for a review by email** ("send it to Priya for sign-off", "ask Raj and Priya to review it"):
-pass `review` with their emails to `update` (right after sharing, or any time), plus a short `message`
+send `review` with their emails to `update` (right after sharing, or any time), plus a short `message`
 in the person's voice. Each gets an email with the link and Approve and Suggest changes on it; they
 need no account. The link then shows who it's still waiting on ("still waiting on raj@acme.com"),
 and so do `stats` and `list`. On a link shared with named people, only people on its list can be asked.
@@ -56,7 +56,7 @@ says "changed since Priya approved v2" until people review it again. For what th
 
 When the client asks for changes, **update the same link** with `update` and the new files, so the
 link they bookmarked always shows the latest round. A new round starts with no decisions: Approve
-asks again for the new version. When the person wants the reviewers to look again, pass `review`
+asks again for the new version. When the person wants the reviewers to look again, send `review`
 with the same people and a `message` saying what changed ("Round 2: prices fixed, logo bigger"),
 in the same `update` as the new files. The reviewers see "Changed since Priya approved v2" and can
 open **what changed**: `<link>/_compare` lines the two rounds up (text and code line by line with the
@@ -79,7 +79,7 @@ address when they want to show the client the difference (`?from=2&to=3` for two
 4. Tell the person what you fixed and what's still open. To answer a question without a new round,
    use `comment` with `action: "reply"` (written as the person would, since it's signed as them).
 
-If the person says to let the client know, pass `notify: true` (and a short `message` in their
+If the person says to let the client know, send `notify: true` (and a short `message` in their
 voice, e.g. "Bigger logo, as you asked"): everyone the link is shared with by email, and anyone who
 approved or commented and left an email, gets one email with the link. Without `notify`,
 updates are quiet. Notices go at most once every ten minutes per link.

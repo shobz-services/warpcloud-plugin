@@ -116,7 +116,7 @@ question's `id` when you reword it, so its answers stay in one column.
 ## Read the answers
 
 - `responses` with the app: how many, what each question adds up to (picks with their shares,
-  averages, NPS, the latest words), and the newest responses in full. Pass `offset` for older ones.
+  averages, NPS, the latest words), and the newest responses in full. Send `offset` for older ones.
 - Anything else (filters, counts by day, who said what): `sql` on the app, table `responses`.
   One row per response: `id`, `submitted_at` (UTC, ISO), `respondent` (the email, with signIn),
   then a column per question by its id. Several picks are a JSON array (`json_each` reads them),

@@ -24,7 +24,7 @@ what needs them.
 | "address_needed": their own address isn't picked | It's asked the first time something lives on it, not at sign-up | Ask which name they want (`account` suggests one), `choose_address`, then try again |
 | "Paid plans" (viewers, project subdomain, a second own domain) | Not on their plan | Offer what Free has (a password; a path address) or the upgrade |
 | Domain "waiting for DNS" or "it points to …" | The DNS record isn't right yet | Relay the record exactly as `connect_domain` gives it; check again when they say it's added (DNS can take up to a day) |
-| A link answers 401 | It has a password or named viewers | Ask the person for the password, pass it to `read` |
+| A link answers 401 | It has a password or named viewers | Ask the person for the password, give it to `read` |
 | "No longer shared" | It was taken offline | `update` with `restore: true` if it's theirs and they want it back |
 | A link or app was taken down | It broke WarpCloud's content rules, or is being reviewed | Tell the person; they can write to support@warpcloud.co |
 

@@ -36,7 +36,7 @@ with people's data, offer **sign-in** so each person sees only their rows.
 - Passwords: tell the person to send it separately from the link (another message or a call).
   Never put it in the URL, the title or the shared content. Changing it signs out everyone who
   unlocked it before. Agents and scripts send it in the `X-Link-Password` header.
-- Named people: the list you pass replaces the old one; someone taken off can't open it on their
+- Named people: the list you give replaces the old one; someone taken off can't open it on their
   next visit. A whole client area: set `viewers` on the project.
 - View limits: each visitor counts once and can come back for 12 hours; link previews in chats
   don't count. A rush at the last open can let a few extra in, so never promise "exactly once"
