@@ -3,10 +3,9 @@
 These need a build before they go live. Build here when you can: it's faster, you see the errors
 at once, and it doesn't count toward the plan's builds a day.
 
-1. **Your shell has Node 20 or newer** (`node -v`): run WarpCloud's build script on the project
-   folder:
-   `curl -fsSL https://app.warpcloud.co/tools/build-app.mjs -o /tmp/build-app.mjs && node /tmp/build-app.mjs <project folder>`.
-   It builds a copy (the project isn't changed), the way WarpCloud would, into
+1. **Your shell has Node 20 or newer** (`node -v`): call `guide` with topic `local-build` for
+   WarpCloud's build script and how to run it on the project folder. It builds a copy (the
+   project isn't changed), the way WarpCloud would, into
    `<project>/.warpcloud/build`, and prints that folder's files as JSON. Pass that list as
    `upload`'s files, run its command, then `deploy` with its `batch` and nothing else from the
    project (`.build.json` must go with it). A build error is the project's own: fix it and run

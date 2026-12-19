@@ -15,9 +15,8 @@ WarpCloud. So:
 
 ## 1. Look before you move it
 
-List what ties the project to this computer. With this skill's files at hand, run
-`scripts/scan-local.sh <project-folder>`: it prints localhost addresses, `.env` names (never
-their values), database, uploads, sign-in, servers, timers and the framework. Without it:
+List what ties the project to this computer: localhost addresses, `.env` files (by name: never
+print their values), the database, uploads, sign-in, servers, timers and the framework.
 
 ```sh
 grep -rnE "localhost|127\.0\.0\.1|0\.0\.0\.0|:3000|:5173|:8080|ngrok" --include=*.{js,jsx,ts,tsx,mjs,html,vue,svelte} . | grep -v node_modules

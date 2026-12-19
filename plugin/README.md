@@ -84,9 +84,6 @@ skills/warpcloud/
     app-schedules.md  app-frameworks.md  app-templates.md  make-form.md  local-to-live.md
     share.md  page-ready.md  client-delivery.md  projects-and-domains.md  access.md
     status.md  troubleshoot.md
-  scripts/
-    hash-files.sh     the file list `upload` needs (path, size, sha256)
-    scan-local.sh     what ties a project to this computer (localhost, .env names, database…)
 ```
 
 It follows the [Agent Skills](https://agentskills.io) format, so any app that loads skills can

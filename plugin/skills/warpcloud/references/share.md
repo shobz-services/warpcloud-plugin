@@ -50,8 +50,7 @@ settings after, and never send them to the web app to set them.
    else is a file that opens in a viewer made for it (Markdown, JSON, CSV, PDF, images, video,
    audio, code, Word, PowerPoint, Excel); agents and `?raw` get the file itself.
 2. **Files on disk (PDFs, images, video, decks, zips, a built website):**
-   - Get each file's sha256 and size in one go: `scripts/hash-files.sh site` prints the exact
-     `files` list (skips .git, node_modules and .env). Without it:
+   - Get each file's sha256 and size in one go (skip .git, node_modules and .env files):
      `find site -type f -exec sh -c 'printf "%s %s %s\n" "$(shasum -a 256 "$1" | cut -c1-64)" "$(wc -c < "$1")" "$1"' _ {} \;`
    - `upload` with `files: [{path, size, sha256}]`. Files already stored are skipped.
    - It answers with **one command**. Run it once, from the folder the paths are relative to. It
