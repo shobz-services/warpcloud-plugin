@@ -12,6 +12,8 @@
   "license": "MIT",
   "repository": "https://github.com/shobz-services/warpcloud-plugin",
   "privacyPolicyUrl": "https://warpcloud.co/privacy",
+  "termsOfServiceUrl": "https://warpcloud.co/terms",
+  "documentationUrl": "https://warpcloud.co/admins",
   "icon": ".claude-plugin/icon.png",
   "keywords": [
     "apps",
