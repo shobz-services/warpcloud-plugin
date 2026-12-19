@@ -78,7 +78,7 @@ your best defaults; the first call makes nothing and shows the person the plan:
 | --- | --- |
 | A new app, form or project | One short **plan** with your defaults filled in (formats in build-app, make-form, projects-and-domains). One message, not a quiz. `check: true` on `deploy`, `form` or `create_project` gets its real address early, files not needed. |
 | A share ("share this", "send to Priya") | Fill in its name, project and who can open it from what they said; the plan above does the asking. Their changes go into the same `share` call. |
-| Their own address (`maya.<links>`) | Not picked at sign-up. When `share` or `create_project` says it's needed, ask once which name they want (`account` suggests one; it can't change later), then `choose_address`. Never pick it for them. Apps and forms don't need it. |
+| Their own address (`maya.<links>`) | Not picked at sign-up. When `share` or `create_project` says it's needed, ask once which name they want (`account` suggests one), then `choose_address`. Never pick it for them. Changing it later: `choose_address` again, after their OK; everything moves and the old address forwards. Apps and forms don't need it. |
 | Which project | Only Home exists: use Home and say so. They have others and didn't name one: ask once, listing them plus Home. Keep the answer for the rest of the chat. |
 | Database | Always "its own" in an app's plan, with its tables. WarpCloud picks the kind from the code and upgrades it when the code needs it (paid plans; Free is SQLite only); never name the kind (app-database). |
 | Who can open it | Default: anyone with the link. Ask before **public** (it can show up on Google); suggest protection when it holds personal or client data (access). |
@@ -144,7 +144,7 @@ Offer one suggestion when it fits; never nag, never act on it without a yes.
 | It has client names, prices, contracts or personal data | a password or named viewers |
 | Someone must sign off | Approve on the link, or a review request by email |
 | Second thing for the same client or launch | a project with its own address |
-| A public page | the page-ready checks; their own domain on a paid plan |
+| A public page | the page-ready checks; their own domain (1 on Free) |
 | A few days after sharing | `stats`: who opened it, and what they commented |
 
 ## Plans at a glance

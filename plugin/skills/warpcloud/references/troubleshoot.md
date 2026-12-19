@@ -22,7 +22,7 @@ what needs them.
 | Storage full | The plan's storage is used | `list` shows usage; offer to remove old versions or links (ask first), or a paid plan |
 | An app address "is taken" | Someone else has that name | Offer another name, or the same name with their handle (`bookings-<handle>`), which is always theirs |
 | "address_needed": their own address isn't picked | It's asked the first time something lives on it, not at sign-up | Ask which name they want (`account` suggests one), `choose_address`, then try again |
-| "Paid plans" (viewers, project subdomain, own domain) | Not on their plan | Offer what Free has (a password; a path address) or the upgrade |
+| "Paid plans" (viewers, project subdomain, a second own domain) | Not on their plan | Offer what Free has (a password; a path address) or the upgrade |
 | Domain "waiting for DNS" or "it points to …" | The DNS record isn't right yet | Relay the record exactly as `connect_domain` gives it; check again when they say it's added (DNS can take up to a day) |
 | A link answers 401 | It has a password or named viewers | Ask the person for the password, pass it to `read` |
 | "No longer shared" | It was taken offline | `update` with `restore: true` if it's theirs and they want it back |

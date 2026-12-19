@@ -58,7 +58,7 @@ working: say so when you move one.
 ## Their own domain
 
 "Put the Acme project on files.acme.com", "use my domain": `connect_domain` with the domain and
-the project (leave project out for Home). Pro includes 1 domain, Max 10.
+the project (leave project out for Home). Every plan includes some: 1 on Free (its badge stays), more on paid plans (`account` says how many).
 
 - Suggest a name under their domain (files.acme.com, share.acme.com). A bare acme.com only works
   where their DNS provider allows a CNAME at the root; say so before connecting one.
