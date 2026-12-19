@@ -23,6 +23,10 @@ Get the address from `form` with `check: true` (with the form, `name`, `address`
 `for`): it makes nothing and says whether the address is free. Draft it `for: "me"` first when
 they want to try it before sending it out.
 
+In AI apps that draw a form or a card, `form` itself shows the plan and the person confirms there:
+don't ask again in words. Elsewhere it returns the plan as text: show it, wait for OK, then call
+`form` again with `confirmed: true`.
+
 ## Make one
 
 Call `form` with `form` as one object:

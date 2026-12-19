@@ -34,6 +34,10 @@ the real address (and whether it's free), the project, the database and region, 
 plan. Put its address in the plan; if it lists problems (address taken, a schedule too frequent
 for the plan, the live-link limit), solve them in the plan before you deploy.
 
+In AI apps that draw a form or a card, `deploy` itself shows this plan and the person confirms
+there: don't ask again in words. Elsewhere it returns the plan as text: show it, wait for OK, then
+deploy again with `confirmed: true`.
+
 ## 2. Write it
 
 ```
