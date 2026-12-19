@@ -1,8 +1,8 @@
 # Get a page ready before it goes live
 
 A shared page is often the first thing a receiver sees from the person, usually on a phone, in two
-seconds. Before calling `share` with HTML, check and fix these. Fix silently; mention only what the
-person needs to decide.
+seconds. Before calling `share` with HTML, check and fix these. Fix them, say in one line what you
+fixed, and ask only what the person needs to decide.
 
 ## Checklist
 

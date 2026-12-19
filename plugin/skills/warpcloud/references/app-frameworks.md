@@ -1,21 +1,16 @@
 # Next.js, Vite and packages
 
-These need a build before they go live. Build here when you can: it's faster, you see the errors
-at once, and it doesn't count toward the plan's builds a day.
+These need a build before they go live.
 
-1. **Your shell has Node 20 or newer** (`node -v`): call `guide` with topic `local-build` for
-   WarpCloud's build script and how to run it on the project folder. It builds a copy (the
-   project isn't changed), the way WarpCloud would, into
-   `<project>/.warpcloud/build`, and prints that folder's files as JSON. Give that list as
-   `upload`'s files, run its command, then `deploy` with its `batch` and nothing else from the
-   project (`.build.json` must go with it). A build error is the project's own: fix it and run
-   the script again. Use only this script: output you built another way isn't accepted.
-2. **No Node, the script can't be fetched, or the upload host can't be reached**: send the
-   project's **source** with its `package.json` (and its lockfile, if there is one), and it's
-   built on WarpCloud's side. Never send `node_modules`, `.next`, `dist`, `.warpcloud` or `.env`
-   files. `deploy` answers at once ("Building…"); the build takes a minute or two, and the version
-   before it stays live meanwhile. Call `logs` with the app to follow it: it shows the build's
-   last lines while it runs, and why it failed if it did.
+1. **Send the source** with its `package.json` (and its lockfile, if there is one), and it's built
+   on WarpCloud's side. Never send `node_modules`, `.next`, `dist`, `.warpcloud` or `.env` files.
+   `deploy` answers at once ("Building…"); the build takes a minute or two, and the version before
+   it stays live meanwhile. Call `logs` with the app to follow it: it shows the build's last lines
+   while it runs, and why it failed if it did.
+2. **A Vite or Astro site with no server code** (no `api/` or `server.ts`) can be built here
+   instead, with the project's own build: `npm ci` (or `npm install`), then `npm run build`. Deploy
+   its output folder (`dist`, or what the build prints) as the app's files, with `spa: true` for a
+   single-page app: it's served as it is, and it doesn't count toward the plan's builds a day.
 
 - **Next.js** (a `next` dependency): App Router with server components, server actions, route
   handlers (`app/api/…/route.ts`) and `middleware.ts`; or the Pages Router
@@ -49,5 +44,5 @@ at once, and it doesn't count toward the plan's builds a day.
 - Database libraries that need a connection string (Prisma, pg Pool, Sequelize, TypeORM,
   better-sqlite3) don't work: use `env.DB`, or Drizzle through it (see `references/app-database.md`).
 - A build on WarpCloud's side that fails keeps the version before it live. Read the problem in
-  `logs`, fix the source, deploy again. Free plans get 20 of those a day; builds made here with
-  the script don't count.
+  `logs`, fix the source, deploy again. Free plans get 20 of those a day; a site built here with
+  its own `npm run build` doesn't count.

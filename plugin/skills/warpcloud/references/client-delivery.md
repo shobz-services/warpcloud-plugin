@@ -19,9 +19,9 @@ file one tap away. The client never signs up. Each client gets their own project
 3. **Write a `README.md` for the folder.** It becomes the cover above the files: a heading
    ("Logo round 2"), one short paragraph on what this is, and what you need from the client
    ("Reply with your pick by Friday").
-4. **Upload everything.** Hash each file, call `upload` with the folder paths, and run the one
-   command it returns (it sends every file, big videos and archives in parts).
-5. **Share the folder once** with the batch the command printed, `project: "<client slug>"` and `for: "client"`.
+4. **Upload everything.** Hash each file, call `upload` with the folder paths, and send the files
+   with the share guide's commands ("Sending files": big videos and archives go in parts).
+5. **Share the folder once** with the batch `upload` returned, `project: "<client slug>"` and `for: "client"`.
    It opens as a designed folder: the README on top, then the files with sizes and downloads.
 6. **Hand over.** Give the person the link, its Settings lines (project, who can open it,
    comments, Approve, their emails) and a two-sentence note to send the client, in their voice.
