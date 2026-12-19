@@ -56,6 +56,21 @@ copy `skills/warpcloud` into `.agents/skills/`.
 **Scripts and apps that can't sign in**: send a key as `Authorization: Bearer wc_…` (make one under
 Keys).
 
+## Where your data goes
+
+Everything goes to WarpCloud, and nowhere else:
+
+- **The WarpCloud server** (`mcp.warpcloud.co`): every tool call, with only what that call needs
+  (a file, a form's questions, a setting).
+- **WarpCloud's file storage**: files on disk are uploaded straight to it with the command the
+  `upload` tool returns. That command holds a short-lived upload address that works only for
+  those files.
+- **Your live addresses** (`*.warpcloud.link`, or your own domain): Claude opens a new app or page
+  once to check it works before calling it done.
+
+Your files, apps, form answers and links stay in your WarpCloud until you delete them. See the
+[privacy policy](https://warpcloud.co/privacy).
+
 ## Formats
 
 This folder is one plugin in two formats: `.claude-plugin/plugin.json` and `.mcp.json` for Claude
