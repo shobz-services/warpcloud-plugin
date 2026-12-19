@@ -65,8 +65,8 @@ settings after, and never send them to the web app to set them.
    once with the batch. With an `index.html` at the top it becomes a web page (`spa: true` for
    single-page apps); otherwise a folder people browse and download, with its `README.md` as the
    cover. Something that needs a server or a database is an app: see `references/build-app.md`.
-4. A short human `title`. `slug` only if the person wants particular words in the URL (they can
-   rename it later).
+4. A short human `title`, with no version labels ("v3", "draft"): versions are WarpCloud's.
+   `slug` only if the person wants particular words in the URL (they can rename it later).
 
 ## Videos
 

@@ -75,7 +75,8 @@ Name the subject's mood in a few words, then choose one direction and commit to 
 
 Write like the owner talking to a guest: specific and warm ("Saturday 9 January at the lake
 house. Lunch is on us."). No lorem ipsum, no "Submit", no "Welcome to our app". Buttons say what
-happens: "Book Saturday at 10:00", "Save my seat".
+happens: "Book Saturday at 10:00", "Save my seat". The `<title>` and `og:title` name the thing
+("Lake house lunch · RSVP"), never a round of your work ("v3", "draft"): visitors see them.
 
 ## 6. Check before you deploy
 
