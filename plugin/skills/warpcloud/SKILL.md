@@ -41,12 +41,9 @@ up; the person decides. Read this file whole, then the one reference the task ne
 | What's live, how it's set, who opened it, usage | `references/status.md` |
 | An error, or "it's broken" | `references/troubleshoot.md` |
 
-Scripts: `scripts/hash-files.sh <folder>` prints the file list `upload` needs;
-`scripts/scan-local.sh` lists what ties a project to this computer (see local-to-live).
-
 Without this skill loaded (an AI app talking to WarpCloud's server directly), the `guide` tool
 serves the same files: topic `warpcloud` for this one, each reference by its name or path
-(`build-app` or `references/build-app.md`), and the scripts by path.
+(`build-app` or `references/build-app.md`).
 
 ## 1. Know who you're working for
 
