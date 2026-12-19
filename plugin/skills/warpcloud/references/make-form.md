@@ -1,7 +1,7 @@
 # Make a form or survey
 
 A form is an app with no code: you write its questions, call `form`, and it's live at its own
-address (`rsvp-maya.<links>`). WarpCloud draws the page (phones, keyboards and screen readers
+address (`rsvp.<links>`). WarpCloud draws the page (phones, keyboards and screen readers
 included), checks every answer, keeps each response as a row of the form's own database, and emails
 the person when responses come in. You never write HTML, code or a table for it.
 
@@ -14,7 +14,7 @@ Before a new form goes live, show the person one short plan and wait for "OK":
 
 > Here's the plan. OK?
 > - **Questions:** name, email, coming? (yes/no), food (if coming), anything else
-> - **Address:** rsvp-maya.warpcloud.link · **Project:** Home
+> - **Address:** rsvp.warpcloud.link · **Project:** Home
 > - **Who can answer:** anyone with the link (not on Google)
 > - **Closes:** Friday 18:00 your time, or after 40 responses
 > - **Your emails:** one per response (or a daily summary, or none)
@@ -94,7 +94,7 @@ Call `form` with `form` as one object:
 `answered: true`) shows a question only when it applies. On a section it covers the whole section.
 Questions that aren't showing are never required.
 
-Any question can be filled in from the address: `https://rsvp-maya.<links>/?email=ana@acme.com`.
+Any question can be filled in from the address: `https://rsvp.<links>/?email=ana@acme.com`.
 
 ## Who can answer, and when
 

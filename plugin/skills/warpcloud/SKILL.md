@@ -78,6 +78,7 @@ your best defaults; the first call makes nothing and shows the person the plan:
 | --- | --- |
 | A new app, form or project | One short **plan** with your defaults filled in (formats in build-app, make-form, projects-and-domains). One message, not a quiz. `check: true` on `deploy`, `form` or `create_project` gets its real address early, files not needed. |
 | A share ("share this", "send to Priya") | Fill in its name, project and who can open it from what they said; the plan above does the asking. Their changes go into the same `share` call. |
+| Their own address (`maya.<links>`) | Not picked at sign-up. When `share` or `create_project` says it's needed, ask once which name they want (`account` suggests one; it can't change later), then `choose_address`. Never pick it for them. Apps and forms don't need it. |
 | Which project | Only Home exists: use Home and say so. They have others and didn't name one: ask once, listing them plus Home. Keep the answer for the rest of the chat. |
 | Database | Always "its own" in an app's plan, with its tables. WarpCloud picks the kind from the code and upgrades it when the code needs it (paid plans; Free is SQLite only); never name the kind (app-database). |
 | Who can open it | Default: anyone with the link. Ask before **public** (it can show up on Google); suggest protection when it holds personal or client data (access). |
@@ -95,7 +96,7 @@ create or change:
    choice buttons if it has them (a multiple-choice question), otherwise a short numbered list.
 3. Make the one they pick with the tool named, then show the new Settings lines.
 
-> Live at https://bookings-maya.warpcloud.link
+> Live at https://bookings.warpcloud.link
 > - Project: Home
 > - Database: its own (tables: bookings)
 > - Who can open: anyone with the link; sign-in for its users: anyone with an email
@@ -156,7 +157,7 @@ Offer one suggestion when it fits; never nag, never act on it without a yes.
 | Postgres for apps (Free: SQLite only; Postgres needs Starter) | no | yes | yes |
 | Schedules run at most every | 15 min | 1 min | 1 min |
 | App builds a day | 20 | 200 | 1,000 |
-| Clean app names, project subdomains, named viewers | no | yes | yes |
+| Project subdomains, named viewers | no | yes | yes |
 | Own domains | none | 1 | 10 |
 | Stats history | 30 days | 1 year | all |
 

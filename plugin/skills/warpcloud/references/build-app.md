@@ -1,7 +1,7 @@
 # Build an app with WarpCloud
 
 An app is a folder of files with code behind it. You write the files, call `deploy`, and it's
-live at its own address (`bookings-maya.<links>`) with its own database, Storage, sign-in,
+live at its own address (`bookings.<links>`) with its own database, Storage, sign-in,
 settings, secrets, schedules and logs. Deploy again to ship a new version at the same address;
 the data stays.
 
@@ -15,7 +15,7 @@ questions. Skip it for changes to an app that already exists.
 
 > Here's the plan. OK?
 > - **What it does:** clients pick a slot; you see the list and get an email for each booking
-> - **Address:** bookings-maya.warpcloud.link (from the name "bookings")
+> - **Address:** bookings.warpcloud.link (from the name "bookings")
 > - **Project:** Home *(or one of theirs, if it belongs there)*
 > - **Database:** its own, with a `bookings` table
 > - **Who can open it:** anyone with the link; only you see the bookings list (you sign in)
@@ -25,8 +25,9 @@ questions. Skip it for changes to an app that already exists.
 
 Fill every line from what they said; leave out lines that don't apply. Decisions only the person
 can make (public, sign-in for people's data, secrets) are
-always in it. Call `account` first if you haven't: it has their projects and plan (clean app
-names like `bookings.<links>` are paid; Free gets `bookings-<handle>.<links>`).
+always in it. Call `account` first if you haven't: it has their projects and plan. Any name the
+person picks is theirs exactly as typed when nobody has it, on every plan; without one, the app's
+name is used, or `name-<handle>` when someone else has that (random letters before they have a handle).
 
 Before you show the plan, call `deploy` with `check: true` and the plan's `name`, `address`,
 `project`, `database`, `for` and `schedules` (no files needed). It makes nothing and answers with
