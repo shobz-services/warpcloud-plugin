@@ -2,7 +2,7 @@
 
 ## Jobs on a schedule
 
-For "every morning", "each hour", "on the 1st of the month": pass `schedules` to `deploy` (or
+For "every morning", "each hour", "on the 1st of the month": send `schedules` to `deploy` (or
 put them in warp.json). Each is a cron line in **UTC** (5 fields: minute hour day month weekday):
 
 - `{ "cron": "0 7 * * *" }` calls `scheduled` in server.js:

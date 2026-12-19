@@ -87,8 +87,8 @@ route that touches their data; secrets in `secrets`, never in files.
 - Small apps (and a framework project's source, when you can't build here): `deploy` with
   `files` and each file's `content`.
 - Many or big files (images, fonts): `upload` first, run its command, then `deploy` with `batch`.
-- New app: pass `name`, `project`, `database` and `for` exactly as agreed in the plan, plus `env`
-  (plain settings) and `secrets`. Existing app: pass `app` and the **whole** new set of files.
+- New app: send `name`, `project`, `database` and `for` exactly as agreed in the plan, plus `env`
+  (plain settings) and `secrets`. Existing app: send `app` and the **whole** new set of files.
 
 ## 4. Check it works (done means live)
 

@@ -6,7 +6,7 @@ build, no Google project or email service to set up. Use it whenever the app has
 ("members only", "each person sees their own bookings", "only my team can post"); never store
 passwords yourself.
 
-- `await env.AUTH.user(request)` → `null`, or `{ id, email, since }`. Pass `request`,
+- `await env.AUTH.user(request)` → `null`, or `{ id, email, since }`. Send `request`,
   `request.headers`, or Next.js's `await headers()`.
 - `return env.AUTH.signIn(request)` when someone must sign in: a page visit goes to the sign-in
   page and comes back to the same address after; a `fetch` call gets `401 { error, signIn }`.

@@ -6,7 +6,7 @@ at once, and it doesn't count toward the plan's builds a day.
 1. **Your shell has Node 20 or newer** (`node -v`): call `guide` with topic `local-build` for
    WarpCloud's build script and how to run it on the project folder. It builds a copy (the
    project isn't changed), the way WarpCloud would, into
-   `<project>/.warpcloud/build`, and prints that folder's files as JSON. Pass that list as
+   `<project>/.warpcloud/build`, and prints that folder's files as JSON. Give that list as
    `upload`'s files, run its command, then `deploy` with its `batch` and nothing else from the
    project (`.build.json` must go with it). A build error is the project's own: fix it and run
    the script again. Use only this script: output you built another way isn't accepted.
