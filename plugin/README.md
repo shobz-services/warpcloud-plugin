@@ -62,9 +62,9 @@ Everything goes to WarpCloud, and nowhere else:
 
 - **The WarpCloud server** (`mcp.warpcloud.co`): every tool call, with only what that call needs
   (a file, a form's questions, a setting).
-- **WarpCloud's file storage**: files on disk are uploaded straight to it with the command the
-  `upload` tool returns. That command holds a short-lived upload address that works only for
-  those files.
+- **WarpCloud's file storage**: files on disk are uploaded straight to it with the plugin's own
+  `curl` command (in the share guide), to the short-lived addresses the `upload` tool gives, one
+  per file.
 - **Your live addresses** (`*.warpcloud.link`, or your own domain): Claude opens a new app or page
   once to check it works before calling it done.
 

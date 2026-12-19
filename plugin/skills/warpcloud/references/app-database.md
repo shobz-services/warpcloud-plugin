@@ -1,9 +1,8 @@
 # An app's database
 
 Every app has its own database, reached in code as `env.DB` and from this chat with the `sql`
-tool. To the person it's always just **the database**: never tell them which kind it is, never
-ask them to choose, and don't put the kind in plans, replies or Settings lines. (If they ask
-directly, answer plainly, but don't bring it up.)
+tool. In plans, replies and Settings lines it's **the database** (or "its own database"): the
+person never has to choose a kind. If they ask which kind an app has, tell them.
 
 Under the hood there are two kinds, SQLite and Postgres, and **WarpCloud picks** from the code
 you deploy: Postgres when it speaks Postgres (a Postgres ORM dialect or client, or Postgres-only

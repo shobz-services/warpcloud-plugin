@@ -82,11 +82,11 @@ route that touches their data; secrets in `secrets`, never in files.
 
 ## 3. Deploy
 
-- Next.js, Vite, TypeScript or npm packages: build it here first when your shell has Node 20+
-  (see `references/app-frameworks.md`), then upload and deploy the build's output.
-- Small apps (and a framework project's source, when you can't build here): `deploy` with
-  `files` and each file's `content`.
-- Many or big files (images, fonts): `upload` first, run its command, then `deploy` with `batch`.
+- Next.js, Vite, TypeScript or npm packages: send the source and it's built on WarpCloud's side
+  (a Vite or Astro site with no server code can be built here: see `references/app-frameworks.md`).
+- Small apps (and a framework project's source): `deploy` with `files` and each file's `content`.
+- Many or big files (images, fonts): `upload` first, send the files (share guide, "Sending
+  files"), then `deploy` with `batch`.
 - New app: send `name`, `project`, `database` and `for` exactly as agreed in the plan, plus `env`
   (plain settings) and `secrets`. Existing app: send `app` and the **whole** new set of files.
 
@@ -111,8 +111,10 @@ The person sees the app in their WarpCloud too: runs, errors, tables, versions, 
 ## Changing an app later
 
 - **Files you don't have in this chat** (another chat, or a copy of a template): `app_files`
-  first, run its command (or `inline: true`), edit, then `deploy` with `app`. Never rewrite an
-  app from memory: you'd lose what's there.
+  first. It returns the text files as data (more pages with `from`) and every file's path, size
+  and sha256. Write the files to a folder, edit, then `upload` the whole set (files you didn't
+  touch, like images, by their path, size and sha256: they're stored already) and `deploy` with
+  `app` and the batch. Never rewrite an app from memory: you'd lose what's there.
 - Settings or secrets only: `deploy` with `app` and `env` / `secrets` (null removes one).
 - Account secrets (a key saved once for several apps): see "Account secrets" below.
 - Data: `sql` (see `references/app-database.md`). Ask before deleting or changing data in bulk.
