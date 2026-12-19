@@ -15,17 +15,19 @@ WarpCloud. So:
 
 ## 1. Look before you move it
 
-List what ties the project to this computer: localhost addresses, `.env` files (by name: never
-print their values), the database, uploads, sign-in, servers, timers and the framework.
+List what ties the project to this computer: localhost addresses, the settings and keys the code
+reads, the database, uploads, sign-in, servers, timers and the framework. Don't open `.env`
+files: the names you need are in the code.
 
 ```sh
 grep -rnE "localhost|127\.0\.0\.1|0\.0\.0\.0|:3000|:5173|:8080|ngrok" --include=*.{js,jsx,ts,tsx,mjs,html,vue,svelte} . | grep -v node_modules
-ls -a | grep -E "^\.env"; ls **/*.{db,sqlite,sqlite3} 2>/dev/null
+grep -rhoE "process\.env\.[A-Z0-9_]+|import\.meta\.env\.[A-Z0-9_]+" --include=*.{js,jsx,ts,tsx,mjs} . | grep -v node_modules | sort -u
+ls **/*.{db,sqlite,sqlite3} 2>/dev/null
 cat package.json
 ```
 
-Note: the framework and start command, `.env` names (not values in your reply), the database and
-how it's reached, file uploads written to disk, auth callbacks, webhook URLs, timers.
+Note: the framework and start command, the setting and key names, the database and how it's
+reached, file uploads written to disk, auth callbacks, webhook URLs, timers.
 
 ## 2. Map each one
 
@@ -33,7 +35,7 @@ how it's reached, file uploads written to disk, auth callbacks, webhook URLs, ti
 | --- | --- |
 | `fetch("http://localhost:3000/api/x")` in browser code | a relative path: `fetch("/api/x")` |
 | An absolute localhost URL in emails, redirects, OAuth `redirect_uri`, CORS | `env.APP.url` (the app's own address), or the address from the plan |
-| `.env` values | plain ones in `env`, keys and tokens in `secrets` on `deploy`. Never send the `.env` file |
+| Settings and keys the code reads | plain settings in `env` on `deploy`. For keys and tokens, ask the person for each value (or use an account secret) and set it in `secrets`. Never read or send `.env` files |
 | `DATABASE_URL` to a local Postgres, `pg`, Prisma | Paid plans: Postgres (`database: "postgres"`) through `env.DB`, or Drizzle pg-proxy. Free: port to SQLite, or the app needs Starter (see `references/app-database.md`) |
 | A `.db` / `.sqlite` file, better-sqlite3 | SQLite through `env.DB`; copy its rows in with `sql` (see `references/app-database.md`) |
 | Uploads written to `./uploads` | `env.STORAGE` |
@@ -50,7 +52,7 @@ person what changes, before you start.
 ## 3. Show the plan
 
 Same plan as a new app (see `references/build-app.md`): address, project, **database** (from what the project
-uses today), who can open it, sign-in, the settings and secrets it needs (by name, from `.env`),
+uses today), who can open it, sign-in, the settings and secrets it needs (by name, from the code),
 schedules, and the list of changes from step 2. Wait for "OK".
 
 ## 4. Deploy
