@@ -7,6 +7,9 @@ person needs to decide.
 ## Checklist
 
 1. **Title.** A real `<title>` that says what it is ("Acme proposal · Maya Rao"), not "Document".
+   No round or version labels ("v3", "v2.1", "draft", "final") in `<title>`, `og:title` or the
+   share `title`: visitors see them in the tab and in link previews. WarpCloud numbers versions
+   itself; the next round is `update` on the same link.
 2. **Description.** `<meta name="description" content="…">`, one sentence. Pass the same sentence as
    the share `description`.
 3. **Social preview.** Open Graph tags so the link unfurls well in Slack, WhatsApp, iMessage and X:
