@@ -41,9 +41,7 @@
           "Use WarpCloud to share this proposal with acme.com only.",
           "Use WarpCloud to show what's live and who opened it."
         ],
-        "brandColor": "#E8572C",
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/logo.png"
+        "brandColor": "#E8572C"
       }
     }
   }

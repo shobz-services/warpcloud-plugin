@@ -8,7 +8,7 @@ These need a build before they go live.
    it stays live meanwhile. Call `logs` with the app to follow it: it shows the build's last lines
    while it runs, and why it failed if it did.
 2. **A Vite or Astro site with no server code** (no `api/` or `server.ts`) can be built here
-   instead, with the project's own build: `npm ci` (or `npm install`), then `npm run build`. Deploy
+   instead, with the project's own `build` script (install its packages first). Deploy
    its output folder (`dist`, or what the build prints) as the app's files, with `spa: true` for a
    single-page app: it's served as it is, and it doesn't count toward the plan's builds a day.
 
