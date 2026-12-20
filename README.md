@@ -9,7 +9,7 @@ pages and folders as live links. From any chat.
 **Claude Code**
 
 ```
-/plugin marketplace add shobz-services/warpcloud-plugin
+/plugin marketplace add warpcloudco/warpcloud
 /plugin install warpcloud@warpcloud
 ```
 
@@ -18,7 +18,7 @@ Then run `/mcp` and sign in. No key needed.
 **Codex**
 
 ```
-codex plugin marketplace add shobz-services/warpcloud-plugin
+codex plugin marketplace add warpcloudco/warpcloud
 ```
 
 Or connect the server alone: `codex mcp add warpcloud --url https://mcp.warpcloud.co/mcp`, then
