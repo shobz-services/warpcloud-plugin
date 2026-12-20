@@ -165,6 +165,11 @@ Offer one suggestion when it fits; never nag, never act on it without a yes.
 To change plan or card, give the person the plan page (`account` names it): payments happen only
 there, signed in, never in chat.
 
+Pay as you go (Starter and Pro, off until the person turns it on on the plan page): past storage,
+app users and app emails limits, things keep working and the extra is charged once a month, never
+past the person's cap ($20 unless they change it). `account` says whether it's on. When a limit is
+hit on a paid plan, offer it beside upgrading.
+
 Links only the person can open ("for me") don't count toward the link limit. `account` has the
 current numbers; trust it over this table.
 
