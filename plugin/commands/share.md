@@ -3,7 +3,7 @@ description: Share a file, web page or folder as a live WarpCloud link
 argument-hint: what to share and who it's for, e.g. "the deck, only for Priya"
 ---
 
-Share this on WarpCloud: $ARGUMENTS
+Share what the person names on WarpCloud.
 
 Use the warpcloud skill and read `references/share.md` (and `references/page-ready.md` for a web
 page). Pick the project from what was said; ask only if the person has projects and it isn't

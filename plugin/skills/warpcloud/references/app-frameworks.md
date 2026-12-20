@@ -2,8 +2,8 @@
 
 These need a build before they go live.
 
-1. **Send the source** with its `package.json` (and its lockfile, if there is one), and it's built
-   on WarpCloud's side. Never send `node_modules`, `.next`, `dist`, `.warpcloud` or `.env` files.
+1. **Send the source** with its package list (and its lockfile, if there is one), and it's built
+   on WarpCloud's side. Never send installed packages, build output, or files that hold secret values.
    `deploy` answers at once ("Building…"); the build takes a minute or two, and the version before
    it stays live meanwhile. Call `logs` with the app to follow it: it shows the build's last lines
    while it runs, and why it failed if it did.
@@ -34,8 +34,8 @@ These need a build before they go live.
 - **Vite, Astro, or any `build` script**: it runs, and its output folder (`dist`, `build` or
   `out`) is served. A single-page app's routes show `index.html`. Server code goes beside it as
   `api/*.ts` or `server.ts`.
-- **TypeScript and npm packages in server code** (`server.ts`, `api/*.ts`, with a
-  `package.json` listing the packages): bundled into the app. `env` is the handler's argument;
+- **TypeScript and packages in server code** (`server.ts`, `api/*.ts`, with the project's
+  package list): bundled into the app. `env` is the handler's argument;
   `import { env } from "@app/env"` works too.
 - Packages must be plain JavaScript or WebAssembly: ones with native binaries don't run (use
   `bcryptjs`, not `bcrypt`; resize images in the browser, not with `sharp`).
@@ -45,4 +45,4 @@ These need a build before they go live.
   better-sqlite3) don't work: use `env.DB`, or Drizzle through it (see `references/app-database.md`).
 - A build on WarpCloud's side that fails keeps the version before it live. Read the problem in
   `logs`, fix the source, deploy again. Free plans get 20 of those a day; a site built here with
-  its own `npm run build` doesn't count.
+  its own build script doesn't count.

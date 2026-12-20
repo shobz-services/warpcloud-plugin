@@ -70,7 +70,7 @@ export async function POST(request, { env }) {
 - Accounts or private data: `references/app-sign-in.md`.
 - Uploads and files: `references/app-storage.md`.
 - "Every morning", webhooks: `references/app-schedules.md`.
-- Next.js, Vite, TypeScript, npm packages: `references/app-frameworks.md`.
+- Next.js, Vite, TypeScript, packages: `references/app-frameworks.md`.
 - Tables, SQL, which database: `references/app-database.md`.
 
 Make it look designed, never a default: read `references/app-design.md` before you write the first
@@ -82,7 +82,7 @@ route that touches their data; secrets in `secrets`, never in files.
 
 ## 3. Deploy
 
-- Next.js, Vite, TypeScript or npm packages: send the source and it's built on WarpCloud's side
+- Next.js, Vite, TypeScript or packages: send the source and it's built on WarpCloud's side
   (a Vite or Astro site with no server code can be built here: see `references/app-frameworks.md`).
 - Small apps (and a framework project's source): `deploy` with `files` and each file's `content`.
 - Many or big files (images, fonts): `upload` first, send the files (share guide, "Sending

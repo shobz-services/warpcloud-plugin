@@ -31,8 +31,8 @@ Everything goes to WarpCloud, and nowhere else:
 
 - **The WarpCloud server** (`mcp.warpcloud.co`): every tool call, with only what that call needs
   (a file, a form's questions, a setting).
-- **WarpCloud's file storage**: files on disk are uploaded straight to it with the plugin's own
-  `curl` command (in the share guide), to the short-lived addresses the `upload` tool gives, one
+- **WarpCloud's file storage**: files on disk are uploaded straight to it as the share guide
+  describes, to the short-lived addresses the `upload` tool gives, one
   per file.
 - **Your live addresses** (`*.warpcloud.link`, or your own domain): Claude opens a new app or page
   once to check it works before calling it done.
@@ -42,10 +42,8 @@ Your files, apps, form answers and links stay in your WarpCloud until you delete
 
 ## Formats
 
-This folder is one plugin in two formats: `.claude-plugin/plugin.json` and `.mcp.json` for Claude
-Code, and `plugin.json` and `mcp.json` ([Agent Plugins](https://agent-plugins.org)) for Codex and
-other apps. Both share `skills/`. The marketplaces are `.claude-plugin/marketplace.json` and
-`.agents/plugins/marketplace.json` at the repository root.
+This folder is one plugin in two formats: one for Claude Code, and one in the
+[Agent Plugins](https://agent-plugins.org) format for Codex and other apps. Both share the same skill.
 
 ## Commands
 
