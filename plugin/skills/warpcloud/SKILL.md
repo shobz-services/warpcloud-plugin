@@ -146,17 +146,22 @@ Offer one suggestion when it fits; never nag, never act on it without a yes.
 
 ## Plans at a glance
 
-| | Free | Pro | Max |
+| | Free | Starter ($5/mo) | Pro ($20/mo) |
 | --- | --- | --- | --- |
-| Live links and apps others can open | 10 | 100 | no limit |
-| Storage | 5 GB | 100 GB | 1 TB |
+| Live links others can open (a project is one) | 50 | no limit | no limit |
+| Live apps and forms others can open | 3 | 10 | no limit |
+| Apps only the person can open | 5 | 10 | 25 |
+| Storage | 5 GB | 50 GB | 500 GB |
 | App database size | 500 MB | 10 GB | 10 GB |
-| Postgres for apps (Free: SQLite only; Postgres needs Starter) | no | yes | yes |
+| Postgres for apps (Free: SQLite only) | no | yes | yes |
 | Schedules run at most every | 15 min | 1 min | 1 min |
 | App builds a day | 20 | 200 | 1,000 |
 | Project subdomains, named viewers | no | yes | yes |
-| Own domains | none | 1 | 10 |
+| Own domains | 1 | 10 | 100 |
 | Stats history | 30 days | 1 year | all |
+
+To change plan or card, give the person the plan page (`account` names it): payments happen only
+there, signed in, never in chat.
 
 Links only the person can open ("for me") don't count toward the link limit. `account` has the
 current numbers; trust it over this table.
