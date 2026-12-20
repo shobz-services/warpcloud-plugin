@@ -11,7 +11,7 @@ The plugin brings two things:
 - **The `warpcloud` skill**: how to use them well. It asks before it creates (project, database,
   who can open it), shows what it set up, and calls something done only when the live URL works.
 
-## Install
+## Connect
 
 No key needed anywhere: each app opens a WarpCloud page to sign in, then you choose **Allow**.
 
@@ -21,9 +21,6 @@ No key needed anywhere: each app opens a WarpCloud page to sign in, then you cho
   `https://mcp.warpcloud.co/mcp` in the app's own connector or MCP settings, as its documentation
   describes, then sign in. The Connect page of your WarpCloud lists where that is in each app.
   Where the app doesn't load skills from servers, Claude reads the skill through the `guide` tool.
-
-**Scripts and apps that can't sign in**: send a key as `Authorization: Bearer wc_…` (make one under
-Keys).
 
 ## Where your data goes
 

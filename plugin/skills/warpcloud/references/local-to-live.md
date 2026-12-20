@@ -19,7 +19,7 @@ List what ties the project to this computer: localhost addresses, the settings a
 reads, the database, uploads, sign-in, servers, timers and the framework. Don't open files that
 hold secret values: the names you need are in the code.
 
-Search the project's own source (not installed packages) for local addresses (localhost,
+Search the project's own source (not its downloaded packages) for local addresses (localhost,
 127.0.0.1, ports like 3000 or 5173, tunnels), for the names of the settings and keys the code
 reads, and for local database files. Read the package list for the framework and its scripts.
 
@@ -32,7 +32,7 @@ reached, file uploads written to disk, auth callbacks, webhook URLs, timers.
 | --- | --- |
 | `fetch("http://localhost:3000/api/x")` in browser code | a relative path: `fetch("/api/x")` |
 | An absolute localhost URL in emails, redirects, OAuth `redirect_uri`, CORS | `env.APP.url` (the app's own address), or the address from the plan |
-| Settings and keys the code reads | plain settings in `env` on `deploy`. For keys and tokens, ask the person for each value (or use an account secret) and set it in `secrets`. Never read or send files that hold secret values |
+| Settings and keys the code reads | plain settings on `deploy`. For keys and tokens, ask the person for each value (or use an account secret) and set it in `secrets`. Never read or send files that hold secret values |
 | `DATABASE_URL` to a local Postgres, `pg`, Prisma | Paid plans: Postgres (`database: "postgres"`) through `env.DB`, or Drizzle pg-proxy. Free: port to SQLite, or the app needs Starter (see `references/app-database.md`) |
 | A `.db` / `.sqlite` file, better-sqlite3 | SQLite through `env.DB`; copy its rows in with `sql` (see `references/app-database.md`) |
 | Uploads written to `./uploads` | `env.STORAGE` |
@@ -55,9 +55,9 @@ schedules, and the list of changes from step 2. Wait for "OK".
 ## 4. Deploy
 
 Make the changes, then `deploy`. A project that needs a build follows
-`references/app-frameworks.md`; anything else goes up as its source (never installed packages, build
+`references/app-frameworks.md`; anything else goes up as its source (never downloaded packages, build
 output or files that hold secret values).
-Set `env` and `secrets` in the same call. If there's local data to keep, create the tables and
+Set the plain settings and `secrets` in the same call. If there's local data to keep, create the tables and
 copy the rows with `sql`, and say how many came over.
 
 ## 5. Check it live

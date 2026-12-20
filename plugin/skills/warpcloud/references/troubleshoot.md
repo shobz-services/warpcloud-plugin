@@ -29,7 +29,7 @@ what needs them.
 
 ## How to debug an app
 
-1. Reproduce: call the route on the live URL with `curl -sS -i` (or your web fetch tool).
+1. Reproduce: call the route on the live URL with any HTTP client, showing the status and headers (or your web fetch tool).
 2. `logs` with the app (`problems: true` for errors only): each entry has the version, the
    request, what it printed and the error.
 3. Look at the data with `sql` if the bug is in what it stores.

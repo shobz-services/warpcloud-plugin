@@ -19,7 +19,9 @@
 - There is no long-running process: no `listen()`, no in-memory state between requests, no
   files written to disk that last. Keep data in `env.DB` and files in `env.STORAGE`.
 
-## `env`
+## The app's settings, secrets and built-ins
+
+The handler's second argument holds them all:
 
 - `env.DB`: the app's own database (SQLite, or Postgres; see `references/app-database.md`; to the person it's just "the database").
   - `env.DB.prepare(sql).bind(a, b).all()` → `{ results: [rows as objects], meta }`
@@ -34,7 +36,7 @@
   - Always bind values; never build SQL from what visitors send.
 - `env.STORAGE`: the app's files (see `references/app-storage.md`).
 - `env.AUTH`: sign-in for the people using the app (see `references/app-sign-in.md`).
-- `env.NAME`: the person's settings (`env` in `deploy`) and secrets (`secrets` in `deploy`), plus
+- `env.NAME`: the person's plain settings and secrets (both set with `deploy`), plus
   the account secrets the app uses (`account_secrets`; the app's own secret of the same name wins).
   Secrets are sealed: nobody can read them back, only the app's code.
 - `env.ASSETS.fetch(request)`: the app's static files.
@@ -66,11 +68,11 @@ without reaching the code.
 ## warp.json (all optional)
 
 ```json
-{ "name": "Bookings", "spa": true, "codeFirst": false, "env": ["STRIPE_KEY", "NOTIFY_EMAIL"],
+{ "name": "Bookings", "spa": true, "codeFirst": false, "needs": ["STRIPE_KEY", "NOTIFY_EMAIL"],
   "schedules": [{ "cron": "0 7 * * *" }] }
 ```
 
-`spa` serves `index.html` for unknown paths (single-page apps with their own router). `env`
+`spa` serves `index.html` for unknown paths (single-page apps with their own router). `needs`
 lists the settings and secrets the app needs: `deploy` says which ones aren't set yet.
 `database` (`"sqlite"` or `"postgres"`) overrides the kind picked from the code; `"postgres"` on a SQLite
 app moves its data with that version (paid plans only; Free is SQLite only, see `references/app-database.md`).
