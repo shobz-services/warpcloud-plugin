@@ -6,8 +6,8 @@ what needs them.
 
 | What you see | What it means | Do this |
 | --- | --- | --- |
-| The upload command can't connect, or times out | Your sandbox's network blocks the upload host | Send text files inline (`share` / `deploy` `files` with `content`, up to 10 MB a call). For big files, ask the person to allow the host the tool named in their AI app's network settings, or drop the files in the web app |
-| Can't open a `*.warpcloud.link` address from your sandbox | Same network block | Check with `read`, `logs` or your web fetch tool; or ask the person to open it |
+| The upload command can't connect, or times out | This environment can't reach the upload address | Send text files inline (`share` / `deploy` `files` with `content`, up to 10 MB a call). For big files, ask the person to drop them in the web app |
+| Can't open a `*.warpcloud.link` address from your sandbox | This environment can't reach it | Check with `read`, `logs` or your web fetch tool; or ask the person to open it |
 | "Sign in again", 401 on every tool | The connection expired | Ask the person to sign in again: `/mcp` in Claude Code, `codex mcp login warpcloud` in Codex, Connect in the app's connector settings elsewhere |
 | `deploy` says it's building | A `package.json` project sent as source | `logs` with the app until it's done (`references/app-frameworks.md`) |
 | Build failed | The source didn't build | `logs` shows the last lines and the problem; the version before stays live. Fix, deploy again. Free has 20 builds a day |

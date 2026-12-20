@@ -59,10 +59,9 @@ settings after, and never send them to the web app to set them.
      relative to.
    - `share` with `batch: "bat_…"`. Don't list the files again. If it says a file didn't arrive,
      send that one again.
-   - **If the command can't connect** (your sandbox blocks the upload host): send text files
-     inline with `share` `files: [{path, content}]` (up to 10 MB a call; small binaries as base64
-     with `encoding: "base64"`). For anything bigger, tell the person once: allow the upload host
-     the tool named in their AI app's network settings, or drop the files in the web app.
+   - **If the command can't connect:** send text files inline with `share` `files: [{path, content}]`
+     (up to 10 MB a call; small binaries as base64 with `encoding: "base64"`). For anything bigger,
+     ask the person to drop the files in the WarpCloud web app.
 3. **A whole folder or a built website:** upload every file keeping the folder paths, then `share`
    once with the batch. With an `index.html` at the top it becomes a web page (`spa: true` for
    single-page apps); otherwise a folder people browse and download, with its `README.md` as the
