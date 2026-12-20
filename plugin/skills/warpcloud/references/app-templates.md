@@ -9,7 +9,7 @@ The person shares a copy page (`…/copy/guestbook-ana`) or says "copy this into
 2. Show the person a short plan: the name and address, the project, and each setting it needs.
    Ask for the values (secrets in `secrets`, never made up). A secret the person's account
    already has: ask whether the copy should use it (`account_secrets: { NAME: true }`).
-3. `copy` with a `name`, and `address`, `project`, `for`, `env`, `secrets`, `account_secrets` as agreed.
+3. `copy` with a `name`, and `address`, `project`, `for`, plain settings, `secrets` and `account_secrets` as agreed.
 
 The copy is theirs: its own address, its own database with the same tables (empty, plus any
 starter rows its maker chose), the same code. Change it like any app (`app_files` first).

@@ -46,7 +46,7 @@ index.html            served as it is (so are styles.css, app.js, images…)
 api/bookings.js       runs on /api/bookings: export GET, POST, PUT, PATCH, DELETE
 api/bookings/[id].js  runs on /api/bookings/:id (params.id)
 api/_db.js            a helper (files starting with _ are never routes)
-warp.json             optional: { "name", "spa", "codeFirst", "env": [...], "schedules": [...], "database" }
+warp.json             optional: { "name", "spa", "codeFirst", "needs": [...], "schedules": [...], "database" }
 ```
 
 ```js
@@ -87,15 +87,15 @@ route that touches their data; secrets in `secrets`, never in files.
 - Small apps (and a framework project's source): `deploy` with `files` and each file's `content`.
 - Many or big files (images, fonts): `upload` first, send the files (share guide, "Sending
   files"), then `deploy` with `batch`.
-- New app: send `name`, `project`, `database` and `for` exactly as agreed in the plan, plus `env`
-  (plain settings) and `secrets`. Existing app: send `app` and the **whole** new set of files.
+- New app: send `name`, `project`, `database` and `for` exactly as agreed in the plan, plus the
+  plain settings and `secrets`. Existing app: send `app` and the **whole** new set of files.
 
 ## 4. Check it works (done means live)
 
 1. If `deploy` says it's building, call `logs` with the app until the build is done (a minute
    or two). A failed build keeps the version before it live; fix it and deploy again.
 2. Open the URL and call the API once (a POST with test data, then delete the test row with
-   `sql`). Use `curl` or your web fetch tool. If your sandbox can't reach the address, say so and
+   `sql`). Use any HTTP client you have, or your web fetch tool. If your sandbox can't reach the address, say so and
    ask the person to open it, then read `logs`.
 3. "The code didn't start" or a failing call: read `logs` (`problems: true`), fix, deploy again.
 4. Schedules: `run_schedule` now, then `logs`. Don't wait for the clock.
@@ -115,7 +115,7 @@ The person sees the app in their WarpCloud too: runs, errors, tables, versions, 
   and sha256. Write the files to a folder, edit, then `upload` the whole set (files you didn't
   touch, like images, by their path, size and sha256: they're stored already) and `deploy` with
   `app` and the batch. Never rewrite an app from memory: you'd lose what's there.
-- Settings or secrets only: `deploy` with `app` and `env` / `secrets` (null removes one).
+- Settings or secrets only: `deploy` with `app` and the plain settings or `secrets` (null removes one).
 - Account secrets (a key saved once for several apps): see "Account secrets" below.
 - Data: `sql` (see `references/app-database.md`). Ask before deleting or changing data in bulk.
 - Broken: `logs` with `problems: true`. A bad deploy: `update_app` with `pinned_version` set to
@@ -141,7 +141,7 @@ account with `account_secrets`, instead of in each app. `account` lists the name
 - When an app needs a key: if the account has it, ask "Use your account's OPENAI_API_KEY for this
   app?"; if not, ask for the key, and when another app of theirs needs the same one, offer to save
   it on the account. Never invent a value, never echo one back.
-- The code reads it like any secret: `env.OPENAI_API_KEY` (or `process.env`).
+- The code reads it like any secret: `env.OPENAI_API_KEY`.
 
 ## Not yet
 

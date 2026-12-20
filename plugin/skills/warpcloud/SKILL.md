@@ -115,7 +115,7 @@ it does (their plan and billing, API keys, signing out).
 | A project: who can open, one password, named people, name, path, own subdomain | `update_project` |
 | Their own domain for a project or their home | `connect_domain` |
 | An app or form: who can open, sign-in list, name, address, project, offline, roll back, template; a form's closing time, limit, emails | `update_app` |
-| An app's settings and secrets (no new code needed) or schedules | `deploy` with `app` and `env`, `secrets` or `schedules` |
+| An app's settings and secrets (no new code needed) or schedules | `deploy` with `app` and the new plain settings, `secrets` or `schedules` |
 | A key several apps use | `account_secrets` |
 | People signed in to an app | `app_users` |
 | Their time zone; emails about comments and approvals | `update_account` |
@@ -152,6 +152,8 @@ Offer one suggestion when it fits; never nag, never act on it without a yes.
 | Live apps and forms others can open | 3 | 10 | no limit |
 | Apps only the person can open | 5 | 10 | 25 |
 | Storage | 5 GB | 50 GB | 500 GB |
+| People signed up to apps (all apps) | 500 | 5,000 | 50,000 |
+| Emails apps send their users, a month | 1,000 | 5,000 | 20,000 |
 | App database size | 500 MB | 10 GB | 10 GB |
 | Postgres for apps (Free: SQLite only) | no | yes | yes |
 | Schedules run at most every | 15 min | 1 min | 1 min |
