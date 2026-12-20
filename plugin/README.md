@@ -15,43 +15,12 @@ The plugin brings two things:
 
 No key needed anywhere: each app opens a WarpCloud page to sign in, then you choose **Allow**.
 
-**Claude Code**
-
-```sh
-/plugin marketplace add shobz-services/warpcloud-plugin
-/plugin install warpcloud@warpcloud
-```
-
-Then `/mcp`, choose `warpcloud` and sign in. Just the tools, without the plugin:
-`claude mcp add --transport http warpcloud https://mcp.warpcloud.co/mcp`.
-
-**Claude (web, desktop, mobile)**: Settings → Connectors → Add custom connector, URL
-`https://mcp.warpcloud.co/mcp`, then Connect and Allow. The skill comes from the server: Claude
-reads it through the `guide` tool, or as skills where the app loads them from servers.
-
-**ChatGPT**: add a custom MCP server with the same URL and OAuth, then Allow.
-
-**Codex**
-
-```sh
-codex mcp add warpcloud --url https://mcp.warpcloud.co/mcp
-codex mcp login warpcloud
-```
-
-For the skill too, add the plugin: `codex plugin marketplace add shobz-services/warpcloud-plugin`, or copy
-`skills/warpcloud` into `~/.agents/skills/`.
-
-**Cursor**: the Add to Cursor button on the Connect page of your WarpCloud, or an HTTP MCP server at
-the same URL.
-
-**Gemini** (web: Customization, Connected services, + Custom) and **Grok** (grok.com: Connectors,
-New connector, Custom): paste `https://mcp.warpcloud.co/mcp` and sign in.
-
-**Grok Build**: `grok mcp add --transport http warpcloud https://mcp.warpcloud.co/mcp`; for the skill,
-copy `skills/warpcloud` into `.agents/skills/`.
-
-**OpenCode**: `opencode mcp add warpcloud --url https://mcp.warpcloud.co/mcp`, then
-`opencode mcp auth warpcloud`; for the skill, copy `skills/warpcloud` into `~/.agents/skills/`.
+- **Claude Code:** add WarpCloud from Claude's plugin directory, then `/mcp`, choose `warpcloud` and
+  sign in.
+- **Claude, ChatGPT, Codex, Cursor, Gemini, Grok, OpenCode and other apps:** add the server
+  `https://mcp.warpcloud.co/mcp` in the app's own connector or MCP settings, as its documentation
+  describes, then sign in. The Connect page of your WarpCloud lists where that is in each app.
+  Where the app doesn't load skills from servers, Claude reads the skill through the `guide` tool.
 
 **Scripts and apps that can't sign in**: send a key as `Authorization: Bearer wc_…` (make one under
 Keys).
