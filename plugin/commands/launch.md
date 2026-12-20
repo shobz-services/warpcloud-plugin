@@ -3,7 +3,7 @@ description: Build and launch an app or a form on WarpCloud, with its own addres
 argument-hint: what it should do, e.g. "a booking page that emails me each request"
 ---
 
-Launch this on WarpCloud: $ARGUMENTS
+Launch what the person describes on WarpCloud.
 
 Use the warpcloud skill. Read `references/build-app.md` first, or `references/make-form.md` if
 it's a form or survey, or `references/local-to-live.md` if it's a project on this computer.

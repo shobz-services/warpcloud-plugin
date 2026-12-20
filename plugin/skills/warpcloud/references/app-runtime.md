@@ -4,7 +4,7 @@
 
 - **Static files** answer first: `/` is `index.html`, `/about` is `about.html`. Put browser files
   in `public/` when the folder also holds things that must not be served; then only `public/` is.
-  Server code, `warp.json`, `package.json` and `.env` files are never served.
+  Server code, `warp.json`, the package list and files holding secret values are never served.
 - **Route files** in `api/` export a handler per method (`GET`, `POST`, `PUT`, `PATCH`,
   `DELETE`). A handler gets `(request, { env, params, url, waitUntil, schedule })` and returns a
   `Response`, any value (sent as JSON), or nothing (204). A method it doesn't export answers 405.
@@ -15,7 +15,7 @@
   `env.ASSETS.fetch(request)` hands a request to the static files.
 - **Plain JavaScript runs as sent**: ES modules with relative imports and the extension
   (`"./lib/db.js"`), JSON imports, and Node's built-ins (`node:crypto`, `node:buffer`…). For
-  TypeScript, npm packages or a framework, send a `package.json` (see `references/app-frameworks.md`).
+  TypeScript, packages or a framework, send the project's package list (see `references/app-frameworks.md`).
 - There is no long-running process: no `listen()`, no in-memory state between requests, no
   files written to disk that last. Keep data in `env.DB` and files in `env.STORAGE`.
 
@@ -60,7 +60,7 @@ are answered without running the code: much faster, and it keeps working under h
 Never on answers that depend on who's asking: those kept copies only go to visitors with no
 cookie, sign-in or `Authorization` header, and nothing with `Set-Cookie`, `private`,
 `no-store` or a `Vary` other than `Accept-Encoding` is kept. A deploy, setting or secret change
-starts fresh. Paths that only scanners try (`.php`, `/wp-admin`, `/.env`, `/.git`) get a 404
+starts fresh. Paths that only scanners try (`.php`, `/wp-admin`, hidden folders) get a 404
 without reaching the code.
 
 ## warp.json (all optional)

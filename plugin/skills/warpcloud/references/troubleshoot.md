@@ -9,7 +9,7 @@ what needs them.
 | The upload command can't connect, or times out | This environment can't reach the upload address | Send text files inline (`share` / `deploy` `files` with `content`, up to 10 MB a call). For big files, ask the person to drop them in the web app |
 | Can't open a `*.warpcloud.link` address from your sandbox | This environment can't reach it | Check with `read`, `logs` or your web fetch tool; or ask the person to open it |
 | "Sign in again", 401 on every tool | The connection expired | Ask the person to sign in again: `/mcp` in Claude Code, `codex mcp login warpcloud` in Codex, Connect in the app's connector settings elsewhere |
-| `deploy` says it's building | A `package.json` project sent as source | `logs` with the app until it's done (`references/app-frameworks.md`) |
+| `deploy` says it's building | A project with packages sent as source | `logs` with the app until it's done (`references/app-frameworks.md`) |
 | Build failed | The source didn't build | `logs` shows the last lines and the problem; the version before stays live. Fix, deploy again. Free has 20 builds a day |
 | "Its code didn't start" | It throws while loading (a bad import, a native package, top-level code that needs a request) | `logs` with `problems: true`; fix; deploy again. Visitors see an error page until then |
 | An API route answers 500 | The handler threw | `logs` shows what it printed and threw, with the version |

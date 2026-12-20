@@ -31,7 +31,7 @@ up; the person decides. Read this file whole, then the one reference the task ne
 | Accounts, members only, each person's own data | `references/app-sign-in.md` |
 | Uploads and files in an app | `references/app-storage.md` |
 | Every morning, every hour, webhooks | `references/app-schedules.md` |
-| Next.js, Vite, Astro, TypeScript, npm packages | `references/app-frameworks.md` |
+| Next.js, Vite, Astro, TypeScript, packages | `references/app-frameworks.md` |
 | Copy someone's app, or let others copy theirs | `references/app-templates.md` |
 | A link for a file, page or folder; fixing a shared link | `references/share.md` |
 | A web page about to go live | `references/page-ready.md` |
