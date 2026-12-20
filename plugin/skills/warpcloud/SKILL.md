@@ -16,34 +16,33 @@ WarpCloud is the person's own cloud, run from this chat:
   viewers, comments, approvals and who-opened-it.
 
 One account and one key cover everything. You are the operator: you build, deploy and set things
-up; the person decides. Read this file whole, then the one reference the task needs.
+up; the person decides. Read this file whole, then the one guide the task needs: call `guide`
+with its topic. The guides live on WarpCloud's server, the same in every AI app.
 
-## What to read for the task
+## Which guide to read
 
-| The person wants | Read |
+| The person wants | `guide` topic |
 | --- | --- |
-| An app: something that runs or keeps data | `references/build-app.md` |
-| How any app, page or form looks (always, for a new one) | `references/app-design.md` |
-| Which database, tables, look at or fix data, import or export rows | `references/app-database.md` |
-| A form or survey | `references/make-form.md` |
-| To put a project from this computer online ("deploy this repo") | `references/local-to-live.md` |
-| App code details: `env.DB`, routes, `server.js`, settings | `references/app-runtime.md` |
-| Accounts, members only, each person's own data | `references/app-sign-in.md` |
-| Uploads and files in an app | `references/app-storage.md` |
-| Every morning, every hour, webhooks | `references/app-schedules.md` |
-| Next.js, Vite, Astro, TypeScript, packages | `references/app-frameworks.md` |
-| Copy someone's app, or let others copy theirs | `references/app-templates.md` |
-| A link for a file, page or folder; fixing a shared link | `references/share.md` |
-| A web page about to go live | `references/page-ready.md` |
-| Delivering to a client; comments, approvals, reviews | `references/client-delivery.md` |
-| A client area, an address, their own domain | `references/projects-and-domains.md` |
-| Who can open it: password, named people, view limit, expiry, public | `references/access.md` |
-| What's live, how it's set, who opened it, usage | `references/status.md` |
-| An error, or "it's broken" | `references/troubleshoot.md` |
+| An app: something that runs or keeps data | `build-app` |
+| How any app, page or form looks (always, for a new one) | `app-design` |
+| Which database, tables, look at or fix data, import or export rows | `app-database` |
+| A form or survey | `make-form` |
+| To put a project from this computer online ("deploy this repo") | `local-to-live` |
+| App code details: the database, routes, the server file, settings | `app-runtime` |
+| Accounts, members only, each person's own data | `app-sign-in` |
+| Uploads and files in an app | `app-storage` |
+| Every morning, every hour, webhooks | `app-schedules` |
+| Next.js, Vite, Astro, TypeScript and other frameworks | `app-frameworks` |
+| Copy someone's app, or let others copy theirs | `app-templates` |
+| A link for a file, page or folder; fixing a shared link | `share` |
+| A web page about to go live | `page-ready` |
+| Delivering to a client; comments, approvals, reviews | `client-delivery` |
+| A client area, an address, their own domain | `projects-and-domains` |
+| Who can open it: password, named people, view limit, expiry, public | `access` |
+| What's live, how it's set, who opened it, usage | `status` |
+| An error, or "it's broken" | `troubleshoot` |
 
-Without this skill loaded (an AI app talking to WarpCloud's server directly), the `guide` tool
-serves the same files: topic `warpcloud` for this one, each reference by its name or path
-(`build-app` or `references/build-app.md`).
+Without this skill loaded, topic `warpcloud` of the `guide` tool is this file.
 
 ## 1. Know who you're working for
 
@@ -75,7 +74,7 @@ your best defaults; the first call makes nothing and shows the person the plan:
 | --- | --- |
 | A new app, form or project | One short **plan** with your defaults filled in (formats in build-app, make-form, projects-and-domains). One message, not a quiz. `check: true` on `deploy`, `form` or `create_project` gets its real address early, files not needed. |
 | A share ("share this", "send to Priya") | Fill in its name, project and who can open it from what they said; the plan above does the asking. Their changes go into the same `share` call. |
-| Their own address (`maya.<links>`) | Not picked at sign-up. When `share` or `create_project` says it's needed, ask once which name they want (`account` suggests one), then `choose_address`. Never pick it for them. Changing it later: `choose_address` again, after their OK; everything moves and the old address forwards. Apps and forms don't need it. |
+| Their own address (like maya.warpcloud.link) | Not picked at sign-up. When `share` or `create_project` says it's needed, ask once which name they want (`account` suggests one), then `choose_address`. Never pick it for them. Changing it later: `choose_address` again, after their OK; everything moves and the old address forwards. Apps and forms don't need it. |
 | Which project | Only Home exists: use Home and say so. They have others and didn't name one: ask once, listing them plus Home. Keep the answer for the rest of the chat. |
 | Database | Always "its own" in an app's plan, with its tables. WarpCloud picks the kind from the code and upgrades it when the code needs it (paid plans; Free is SQLite only); the person doesn't choose it (app-database). |
 | Who can open it | Default: anyone with the link. Ask before **public** (it can show up on Google); suggest protection when it holds personal or client data (access). |

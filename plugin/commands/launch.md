@@ -5,8 +5,8 @@ argument-hint: what it should do, e.g. "a booking page that emails me each reque
 
 Launch what the person describes on WarpCloud.
 
-Use the warpcloud skill. Read `references/build-app.md` first, or `references/make-form.md` if
-it's a form or survey, or `references/local-to-live.md` if it's a project on this computer.
+Use the warpcloud skill. Read `guide` topic `build-app` first, or `make-form` if it's a form or
+survey, or `local-to-live` if it's a project on this computer.
 
 1. Call `account` if you haven't in this chat.
 2. Show one short plan with your defaults filled in (what it does, address, project, database

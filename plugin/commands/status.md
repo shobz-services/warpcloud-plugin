@@ -5,7 +5,7 @@ argument-hint: optional, a link, app, form or project
 
 Show the person's WarpCloud status.
 
-Use the warpcloud skill and read `references/status.md`.
+Use the warpcloud skill and read `guide` topic `status`.
 
 - Nothing named: call `account`, then give the plan and usage in one line, then projects, apps
   and forms, and links worth knowing about (near a limit, failing schedules, open comments).

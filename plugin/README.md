@@ -55,15 +55,10 @@ You don't need them: asking in plain words works the same.
 
 ## The skill
 
-```
-skills/warpcloud/
-  SKILL.md            the rules every task needs (always read)
-  references/         one guide per kind of work, read when the task needs it
-    build-app.md  app-database.md  app-runtime.md  app-sign-in.md  app-storage.md
-    app-schedules.md  app-frameworks.md  app-templates.md  make-form.md  local-to-live.md
-    share.md  page-ready.md  client-delivery.md  projects-and-domains.md  access.md
-    status.md  troubleshoot.md
-```
+`skills/warpcloud/SKILL.md` holds the rules every task needs. The detailed guides, one per kind
+of work (building an app, its database, forms, sharing, client delivery, access, fixing errors),
+come from WarpCloud's server through the `guide` tool, so every AI app reads the same, current
+version.
 
 It follows the [Agent Skills](https://agentskills.io) format, so any app that loads skills can
 use it.
