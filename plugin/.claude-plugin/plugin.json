@@ -1,7 +1,7 @@
 {
   "name": "warpcloud",
   "displayName": "WarpCloud",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "A personal cloud for you and your AI. Apps with a database, Storage, sign-in and schedules, forms with no code, client portals, and files, pages and folders at live links, all in projects. From any chat.",
   "author": {
     "name": "WarpCloud",
