@@ -1,8 +1,7 @@
 # WarpCloud plugin
 
-WarpCloud is a personal cloud for you and your AI. Launch apps with their own address, database,
-Storage, sign-in and schedules, or forms with no code. Share files,
-pages and folders as live links. From any chat.
+WarpCloud is a personal cloud for you and your AI. Each project holds its apps, forms, portals for
+clients, files and data. Launch and share from any chat, each at its own live link.
 
 ## Install
 
@@ -41,7 +40,7 @@ For the skill in apps that read `~/.agents/skills/` (Codex, Grok Build, OpenCode
 
 ## What's inside
 
-- `plugin/skills/warpcloud`: one skill with its reference guides, for building, launching and sharing.
+- `plugin/skills/warpcloud`: one skill, for building, launching and sharing. Its guides come from the server.
 - `plugin/commands`: `/launch`, `/share`, `/status`, `/setup`.
 - The MCP server: `https://mcp.warpcloud.co/mcp` (sign-in with OAuth).
 

@@ -1,7 +1,7 @@
 {
   "name": "warpcloud",
-  "version": "0.4.0",
-  "description": "A personal cloud for you and your AI. Launch apps with their own address, database, Storage, sign-in and schedules, or forms with no code; share files, pages and folders as live links. From any chat.",
+  "version": "0.5.0",
+  "description": "A personal cloud for you and your AI. Apps with a database, Storage, sign-in and schedules, forms with no code, client portals, and files, pages and folders at live links, all in projects. From any chat.",
   "author": {
     "name": "WarpCloud",
     "email": "support@warpcloud.co",
@@ -25,7 +25,7 @@
       "interface": {
         "displayName": "WarpCloud",
         "shortDescription": "Launch apps. Share anything.",
-        "longDescription": "WarpCloud is your own cloud, run from the chat. Ask for a booking page that saves requests, a sign-up form or a small tool, and it goes live at its own address with its own database, Storage, sign-in for its users and jobs on a schedule. Ask to share a deck, a page or a folder, and it goes on a live link with a password or named viewers, comments, approvals and a log of who opened it. It asks before it creates anything, shows you how it set things up, and calls something done only once the live address works.",
+        "longDescription": "WarpCloud is your own cloud, run from the chat. Ask for a booking page that saves requests, a sign-up form or a small tool, and it goes live at its own link with a database, Storage, sign-in for its users and jobs on a schedule. Ask for a client portal, and your client finds files and apps behind one link, comments on the exact spot and approves. Share a deck, a page or a folder with anyone, or only the people you invite, and see who opened it. Letting people in, emailing them and erasing data wait for your own yes, and something is done only once its live link works.",
         "developerName": "WarpCloud",
         "category": "Productivity",
         "capabilities": [
