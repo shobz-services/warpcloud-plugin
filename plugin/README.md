@@ -13,8 +13,12 @@ The plugin brings two things:
 ## You stay in charge
 
 These wait for your own yes, which no AI can give for you: letting more people open something,
-emailing people, answering in your name, and deleting data. You see exactly what will happen first.
-Sharing and emails take one button in the chat; deleting always opens a WarpCloud page. Keys and passwords are typed on a private page, never in the chat.
+emailing people, answering in your name, deleting a project, and erasing data in bulk. You see exactly
+what will happen first. Sharing and emails take one button in the chat; erasing opens a WarpCloud page.
+Keys and passwords are typed on a private page, never in the chat.
+
+Smaller deletions don't wait. An app, form, file or database can come back for 7 days. A portal, a saved
+key, a comment or a few rows of data can't.
 
 ## Connect
 

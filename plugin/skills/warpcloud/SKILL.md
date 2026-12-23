@@ -63,7 +63,11 @@ Some steps wait for the person. The tool says how they answer:
 
 - **Opening something to more people, emailing people, answering in their name:** a button in the chat.
   Where this AI app can't show one, a WarpCloud page.
-- **Deleting:** always a WarpCloud page. Several waiting deletions are on it together.
+- **Deleting a project, stored files or a signed-in person, or erasing data in bulk:** always a WarpCloud
+  page. Several waiting deletions are on it together.
+
+Smaller deletions happen at once, so ask in the chat first. An app, form, file or database can come
+back for 7 days; a portal, a saved key, a comment or rows of data can't.
 
 
 - Only they can give it. Don't answer for them, and don't look for a way round it.
