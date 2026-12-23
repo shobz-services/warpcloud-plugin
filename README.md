@@ -18,6 +18,7 @@ Then run `/mcp` and sign in. No key needed.
 
 ```
 codex plugin marketplace add warpcloudco/warpcloud
+codex plugin add warpcloud@warpcloud
 ```
 
 Or connect the server alone: `codex mcp add warpcloud --url https://mcp.warpcloud.co/mcp`, then

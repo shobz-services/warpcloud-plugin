@@ -3,13 +3,13 @@ name: warpcloud
 description: Builds apps and forms and shares files on WarpCloud, the person's own cloud. Use when something should run online, keep data or go live on a link - "build me a booking app", "a members-only page", "email me a summary every morning", "receive Stripe webhooks", "a sign-up form", "put this project online"; when something should be shared - "send this to Priya", "give me a link", "a portal for my client", "get sign-off", "lock it with a password", "use my domain"; for questions like "what's live?", "who opened it?", "what did they say?"; and for any WarpCloud tool or error.
 metadata:
   author: WarpCloud
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # WarpCloud
 
 WarpCloud is the person's own cloud, run from this chat. Everything in it belongs to a **project**:
-one client, product or event.
+one client, product or event. This is version 0.5.1 of the skill.
 
 | In a project | What it is |
 | --- | --- |
@@ -34,6 +34,7 @@ Call `guide` with the topic before work you haven't done in this chat. Guides po
 | A link for a file, page or folder | `share`; `page-ready` for a web page |
 | Work for a client: portal, comments, approval | `client-delivery` |
 | Projects, portals, link names, their own domain | `projects-and-domains` |
+| Try changes privately, then go live | `staging` |
 | Who can open something | `access` |
 | What's live, who opened it, how it's going | `status` |
 | Tables, SQL, which database | `app-database` |
@@ -41,6 +42,7 @@ Call `guide` with the topic before work you haven't done in this chat. Guides po
 | Next.js, Vite, Astro, TypeScript | `app-frameworks` |
 | Copy someone's app, or let others copy theirs | `app-templates` |
 | Something failed | `troubleshoot` |
+| Update WarpCloud, or a tool named here is missing | `updates` |
 
 ## How to work
 
@@ -63,8 +65,8 @@ Some steps wait for the person. The tool says how they answer:
 
 - **Opening something to more people, emailing people, answering in their name:** a button in the chat.
   Where this AI app can't show one, a WarpCloud page.
-- **Deleting a project, stored files or a signed-in person, or erasing data in bulk:** always a WarpCloud
-  page. Several waiting deletions are on it together.
+- **Deleting a project, stored files or a signed-in person, or erasing data in bulk** (going live with a
+  change that does counts too)**:** always a WarpCloud page. Several waiting deletions are on it together.
 
 Smaller deletions happen at once, so ask in the chat first. An app, form, file or database can come
 back for 7 days; a portal, a saved key, a comment or rows of data can't.
