@@ -1,19 +1,15 @@
 ---
-description: Build and launch an app or a form on WarpCloud, with its own address and database
+description: Build an app or a form and put it live, with its own link and a database
 argument-hint: what it should do, e.g. "a booking page that emails me each request"
 ---
 
-Launch what the person describes on WarpCloud.
+Build what the person describes and put it live on WarpCloud, with the warpcloud skill.
 
-Use the warpcloud skill. Read `guide` topic `build-app` first, or `make-form` if it's a form or
-survey, or `local-to-live` if it's a project on this computer.
-
-1. Call `account` if you haven't in this chat.
-2. Show one short plan with your defaults filled in (what it does, address, project, database
-   and why, who can open it, sign-in, the settings and secrets it needs, schedules in the
-   person's time zone). Wait for OK.
-3. Build and deploy it. Then open the live URL (or call its API) and check it works. Never call
-   a local run done, and never hand over a localhost address.
-4. Hand over the URL and the Settings lines from the reply, and one next step worth offering.
+1. Read `guide` topic `build-app`, or `make-form` for a form or survey, or `local-to-live` for a
+   project on this computer.
+2. Look at their projects with `get_account`, and at the one it goes in with `get_project`.
+3. Show one short plan with your defaults filled in, and take their changes.
+4. Build it, put it live, and check it at its link.
+5. Hand over the link, who can open it, and one next step at most.
 
 If nothing was described, ask what it should do in one line, with two examples.

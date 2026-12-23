@@ -1,15 +1,20 @@
 # WarpCloud plugin
 
-WarpCloud is a personal cloud for you and your AI. **Launch** apps with their own address,
-its own database, Storage, sign-in and schedules, and forms with no code.
-**Share** files, web pages and folders as live links with passwords, named viewers, comments,
-approvals and stats. All from the chat.
+WarpCloud is a personal cloud for you and your AI. Everything lives in a project:
+**apps** with a database, Storage, sign-in and schedules, **forms** with no code, **portals** where a
+client finds files and apps behind one link, and **files** at links of their own, with passwords,
+invited people, comments, approvals and stats. All from the chat.
 
 The plugin brings two things:
 
 - **The WarpCloud MCP server** (`https://mcp.warpcloud.co/mcp`): the tools.
-- **The `warpcloud` skill**: how to use them well. It asks before it creates (project, database,
-  who can open it), shows what it set up, and calls something done only when the live URL works.
+- **The `warpcloud` skill**: how to use them well.
+
+## You stay in charge
+
+These wait for your own yes, which no AI can give for you: letting more people open something,
+emailing people, answering in your name, and deleting data. You see exactly what will happen first.
+Sharing and emails take one button in the chat; deleting always opens a WarpCloud page. Keys and passwords are typed on a private page, never in the chat.
 
 ## Connect
 
@@ -29,8 +34,7 @@ Everything goes to WarpCloud, and nowhere else:
 - **The WarpCloud server** (`mcp.warpcloud.co`): every tool call, with only what that call needs
   (a file, a form's questions, a setting).
 - **WarpCloud's file storage**: files on disk are uploaded straight to it as the share guide
-  describes, to the short-lived addresses the `upload` tool gives, one
-  per file.
+  describes, to short-lived addresses, one per file.
 - **Your live addresses** (`*.warpcloud.link`, or your own domain): Claude opens a new app or page
   once to check it works before calling it done.
 
@@ -46,9 +50,9 @@ This folder is one plugin in two formats: one for Claude Code, and one in the
 
 | Command | What it does |
 | --- | --- |
-| `/warpcloud:launch` | Build and launch an app or form: plan, deploy, check it live, hand over |
-| `/warpcloud:share` | Share a file, page or folder as a link |
-| `/warpcloud:status` | What's live, how it's set up, who opened it, usage |
+| `/warpcloud:launch` | Build an app or form, put it live and check it |
+| `/warpcloud:share` | Share a file, page or folder at a link |
+| `/warpcloud:status` | What's live, how it's set up, who opened it |
 | `/warpcloud:setup` | Check the connection and see what WarpCloud can do |
 
 You don't need them: asking in plain words works the same.
@@ -56,7 +60,7 @@ You don't need them: asking in plain words works the same.
 ## The skill
 
 `skills/warpcloud/SKILL.md` holds the rules every task needs. The detailed guides, one per kind
-of work (building an app, its database, forms, sharing, client delivery, access, fixing errors),
+of work (building an app, its database, forms, sharing, client portals, access, fixing errors),
 come from WarpCloud's server through the `guide` tool, so every AI app reads the same, current
 version.
 

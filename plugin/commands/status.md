@@ -1,15 +1,12 @@
 ---
-description: What's live on WarpCloud, how it's set up, who opened it, and usage
-argument-hint: optional, a link, app, form or project
+description: What's live on WarpCloud, how it's set up and who opened it
+argument-hint: optional, a project, app, form, portal or file
 ---
 
-Show the person's WarpCloud status.
+Show how things stand on the person's WarpCloud, with the warpcloud skill and `guide` topic `status`.
 
-Use the warpcloud skill and read `guide` topic `status`.
+- Nothing named: `get_account`, then what waits for them, then the projects that matter now.
+- Something named: `get_project` or `get_item` for how it's set up, and `get_stats`, `get_comments`,
+  `get_responses` or `get_logs` for what happened, as fits.
 
-- Nothing named: call `account`, then give the plan and usage in one line, then projects, apps
-  and forms, and links worth knowing about (near a limit, failing schedules, open comments).
-- A link, app, form or project named: call `settings` for how it's set up, and `stats`,
-  `comments`, `responses` or `logs` for what happened, as fits.
-
-Keep it short: lead with anything that needs the person's attention.
+Start with what needs them. Keep it short.
