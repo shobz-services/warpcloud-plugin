@@ -3,13 +3,13 @@ name: warpcloud
 description: Builds apps and forms and shares files on WarpCloud, the person's own cloud. Use when something should run online, keep data or go live on a link - "build me a booking app", "a members-only page", "email me a summary every morning", "receive Stripe webhooks", "a sign-up form", "put this project online"; when something should be shared - "send this to Priya", "give me a link", "a portal for my client", "get sign-off", "lock it with a password", "use my domain"; for questions like "what's live?", "who opened it?", "what did they say?"; and for any WarpCloud tool or error.
 metadata:
   author: WarpCloud
-  version: "0.5.1"
+  version: "0.6.0"
 ---
 
 # WarpCloud
 
 WarpCloud is the person's own cloud, run from this chat. Everything in it belongs to a **project**:
-one client, product or event. This is version 0.5.1 of the skill.
+one client, product or event. This is version 0.6.0 of the skill.
 
 | In a project | What it is |
 | --- | --- |
@@ -46,8 +46,9 @@ Call `guide` with the topic before work you haven't done in this chat. Guides po
 
 ## How to work
 
-1. **Look first.** `get_account` lists the projects; `get_project` shows all of one. Use what's there
-   before you make something new.
+1. **Look first.** `get_account` lists the projects; `get_item` shows all of one, or one thing
+   in it: with `show`, its comments, responses, logs, people or who opened it. Use what's there before
+   you make something new.
 2. **Pick the project** from what they said. Ask once if it isn't clear. Home is for what belongs to
    no other project.
 3. **Say what you'll make** before anything big, in a few lines, with your defaults filled in: what it
